@@ -3,8 +3,9 @@
 BACKEND_DIR = backend
 FRONTEND_DIR = frontend
 
-lint: ## backend(ty & ruff) + frontend(typecheck & oxlint & oxfmt)
+lint: ## backend(ty & import-linter & ruff) + frontend(typecheck & oxlint & oxfmt)
 	cd $(BACKEND_DIR) && uv run ty check
+	cd $(BACKEND_DIR) && uv run lint-imports
 	cd $(BACKEND_DIR) && uv run ruff check --fix .
 	cd $(FRONTEND_DIR) && npm run typecheck
 	cd $(FRONTEND_DIR) && npx oxlint src/

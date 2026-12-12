@@ -22,9 +22,10 @@
 
 - [プロダクトコンセプト](rules/concept.md) - ビジョン・対象ユーザー・デザイン哲学
 - [バックエンド](rules/backend.md) - Python コーディング規約
+- [レイヤー](rules/architecture.md) - backend の層と依存
 - [フロントエンド](rules/frontend.md) - TypeScript / React コーディング規約
 - [開発フロー](rules/development.md) - 必須の lint / test プロセス
 - [Git](rules/git.md) - Conventional Commits / コミット言語
 - [インフラ](rules/infra.md) - デプロイ先・環境変数
 
-> アーキテクチャ・スキーマ・エンドポイント・画面・コマンドは直接コードベース (`backend/src/`, `frontend/src/`, `Makefile`, `docker-compose.yml`) から読み取る。
+> 層の依存は [レイヤー](rules/architecture.md)。スキーマ・エンドポイント・画面・コマンドはコードベース (`backend/src/`, `frontend/src/`, `Makefile`, `docker-compose.yml`) から読み取る。
