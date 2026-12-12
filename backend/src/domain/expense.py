@@ -3,8 +3,8 @@ from __future__ import annotations
 import enum
 from datetime import UTC, datetime
 
-from sqlalchemy import CheckConstraint, Column, DateTime, Enum, ForeignKey, Integer, String
-from sqlalchemy.orm import relationship
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.domain.base import Base
 from src.domain.utils import generate_uuid_string
@@ -31,30 +31,30 @@ class Expense(Base):
         CheckConstraint("amount > 0", name="check_amount_positive"),
     )
 
-    uuid = Column(String(32), primary_key=True, default=generate_uuid_string)
-    user_uuid = Column(String(32), ForeignKey("users.uuid", ondelete="CASCADE"), nullable=False)
-    name = Column(String, nullable=False)
-    amount = Column(Integer, nullable=False)
-    expensed_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
-    recurring_expense_uuid = Column(
+    uuid: Mapped[str] = mapped_column(String(32), primary_key=True, default=generate_uuid_string)
+    user_uuid: Mapped[str] = mapped_column(String(32), ForeignKey("users.uuid", ondelete="CASCADE"), nullable=False)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)
+    expensed_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    recurring_expense_uuid: Mapped[str | None] = mapped_column(
         String(32),
         ForeignKey("recurring_expenses.uuid", ondelete="SET NULL"),
         nullable=True,
     )
-    vibe_social: Column[VibeSocial | None] = Column(
+    vibe_social: Mapped[VibeSocial | None] = mapped_column(
         Enum(VibeSocial, name="vibe_social"), nullable=True,
     )
-    vibe_planning: Column[VibePlanning | None] = Column(
+    vibe_planning: Mapped[VibePlanning | None] = mapped_column(
         Enum(VibePlanning, name="vibe_planning"), nullable=True,
     )
-    vibe_necessity: Column[VibeNecessity | None] = Column(
+    vibe_necessity: Mapped[VibeNecessity | None] = mapped_column(
         Enum(VibeNecessity, name="vibe_necessity"), nullable=True,
     )
-    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
-    updated_at = Column(
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False,
     )
-    deleted_at = Column(DateTime, nullable=True)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     user = relationship("User")
     recurring_expense = relationship("RecurringExpense")
@@ -65,4 +65,3 @@ class Expense(Base):
         secondary="expense_category_association",
         back_populates="expenses",
     )
-

@@ -17,6 +17,7 @@ export const ExpenseAmountInput = ({ value, onChange, inputRef }: ExpenseAmountI
       <span className="text-xl font-medium text-gray-500 dark:text-gray-400">¥</span>
       <input
         ref={inputRef}
+        data-expense-amount
         type="text"
         inputMode="numeric"
         value={value}

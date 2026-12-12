@@ -40,5 +40,5 @@ def create_credential(  # noqa: PLR0913
 
 def update_sign_count(db: Session, credential: WebAuthnCredential, new_sign_count: int) -> None:
     """資格情報のsign_countを更新。"""
-    credential.sign_count = new_sign_count  # type: ignore[assignment]
+    credential.sign_count = new_sign_count
     db.commit()

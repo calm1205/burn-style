@@ -16,8 +16,8 @@
 - 構造化データは `extra={...}` で渡す (例: `logger.info("user signed in", extra={"event": "signin"})`)
 - `request_id` と `user_uuid` は contextvars から自動注入されるため明示的に渡さない
 
-## mypy / ruff
-- mypy strict モード必須、全ての関数・変数に型注釈
+## ty / ruff
+- ty による型チェック必須、全ての関数・変数に型注釈
 - ruff の行長: 120
 
 ## 日付 / 時刻

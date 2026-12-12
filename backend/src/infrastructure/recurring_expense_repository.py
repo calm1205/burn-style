@@ -107,7 +107,7 @@ def update_recurring_expense(
 
 def soft_delete_recurring_expense(db: Session, recurring: RecurringExpense) -> None:
     """定期支払を論理削除。"""
-    recurring.deleted_at = datetime.now(UTC)  # type: ignore[assignment]
+    recurring.deleted_at = datetime.now(UTC)
     db.commit()
 
 

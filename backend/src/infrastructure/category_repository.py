@@ -61,7 +61,7 @@ def reorder_categories(db: Session, user_uuid: str, ordered_uuids: list[str]) ->
 
     by_uuid = {str(c.uuid): c for c in existing}
     for index, uuid in enumerate(ordered_uuids):
-        by_uuid[uuid].position = index  # type: ignore[assignment]
+        by_uuid[uuid].position = index
     db.commit()
     return get_all_categories(db, user_uuid)
 
@@ -75,7 +75,7 @@ def compact_positions(db: Session, user_uuid: str) -> None:
         .all()
     )
     for index, c in enumerate(categories):
-        c.position = index  # type: ignore[assignment]
+        c.position = index
     db.commit()
 
 

@@ -28,10 +28,10 @@ class ExpenseResponse(BaseModel):
             uuid=str(expense.uuid),
             name=str(expense.name),
             amount=int(expense.amount),
-            expensed_at=expense.expensed_at,  # type: ignore[arg-type]
-            created_at=expense.created_at,  # type: ignore[arg-type]
-            updated_at=expense.updated_at,  # type: ignore[arg-type]
-            deleted_at=expense.deleted_at,  # type: ignore[arg-type]
+            expensed_at=expense.expensed_at,
+            created_at=expense.created_at,
+            updated_at=expense.updated_at,
+            deleted_at=expense.deleted_at,
             category=ExpenseCategorySummary.model_validate(category) if category else None,
             vibe=cls._response_vibe(expense),
             recurring_expense_uuid=(

@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 from starlette.requests import Request
 from starlette.responses import Response
+from starlette.types import Receive, Scope, Send
 
 from src.logger import user_uuid_var
 from src.presentation.middleware.user_context import UserContextMiddleware, _user_uuid_from_authorization
@@ -28,7 +29,11 @@ def test_user_uuid_from_authorization_returns_sub_from_valid_token() -> None:
 async def test_user_context_middleware_sets_and_resets_context_var() -> None:
     user_uuid = "testuser0000000000000000000000"
     token = create_access_token(user_uuid)
-    middleware = UserContextMiddleware(app=None)  # type: ignore[arg-type]
+
+    async def app(_scope: Scope, _receive: Receive, _send: Send) -> None:
+        return None
+
+    middleware = UserContextMiddleware(app=app)
 
     async def call_next(_request: Request) -> Response:
         assert user_uuid_var.get() == user_uuid

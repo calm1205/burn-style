@@ -26,7 +26,7 @@ def create_user(db: Session, name: str) -> User:
 
 def update_user(db: Session, user: User, name: str) -> User:
     """ユーザー名を更新。"""
-    user.name = name  # type: ignore[assignment]
+    user.name = name
     db.commit()
     db.refresh(user)
     return user

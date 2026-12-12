@@ -52,9 +52,9 @@ export const AppLayout = () => {
         }}
         type="text"
         inputMode="numeric"
-        aria-hidden
         tabIndex={-1}
-        className="pointer-events-none fixed top-0 left-[-9999px] size-px opacity-0"
+        autoComplete="off"
+        className="fixed top-0 left-0 z-50 h-px w-px text-base opacity-[0.01]"
       />
     </div>
   )
