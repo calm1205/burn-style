@@ -2,12 +2,12 @@
 
 backend は `backend/src/` の4ディレクトリで分ける。ドメインモデルは SQLAlchemy の永続化モデルであり、別のエンティティ層は無い。
 
-| 層 | パス | 役割 |
-| --- | --- | --- |
-| domain | `domain/` | テーブル対応のモデル、列挙、`VibeFields` とカラム3本の読み書き |
-| infrastructure | `infrastructure/` | `Session` の生成と、モデルを受け取る関数型リポジトリ |
-| service | `service/` | 複数リポジトリや日付規則にまたがる処理。JWT の発行・検証 |
-| presentation | `presentation/` | FastAPI ルータ、Pydantic スキーマ、認証依存、ミドルウェア |
+| 層             | パス              | 役割                                                           |
+| -------------- | ----------------- | -------------------------------------------------------------- |
+| domain         | `domain/`         | テーブル対応のモデル、列挙、`VibeFields` とカラム3本の読み書き |
+| infrastructure | `infrastructure/` | `Session` の生成と、モデルを受け取る関数型リポジトリ           |
+| service        | `service/`        | 複数リポジトリや日付規則にまたがる処理。JWT の発行・検証       |
+| presentation   | `presentation/`   | FastAPI ルータ、Pydantic スキーマ、認証依存、ミドルウェア      |
 
 `config.py` と `logger.py` は層の外に置き、どの層から使ってもよい。
 
