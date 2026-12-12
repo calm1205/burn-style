@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from src.domain.user import User
 from src.infrastructure import category_repository
 from src.infrastructure.database import get_db
-from src.presentation.deps import get_current_user, get_or_404
+from src.presentation.deps import get_current_user
 from src.presentation.schema.category import (
     CategoryCreate,
     CategoryMergeRequest,
@@ -46,9 +46,9 @@ def update_category(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> CategoryResponse:
-    category = get_or_404(
-        category_repository.get_category_by_uuid(db, uuid, str(user.uuid)), "Category not found",
-    )
+    category = category_repository.get_category_by_uuid(db, uuid, str(user.uuid))
+    if category is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Category not found")
 
     category_patch = body.model_dump(exclude_unset=True)
     if category_patch:
@@ -63,9 +63,9 @@ def delete_category(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> Response:
-    category = get_or_404(
-        category_repository.get_category_by_uuid(db, uuid, str(user.uuid)), "Category not found",
-    )
+    category = category_repository.get_category_by_uuid(db, uuid, str(user.uuid))
+    if category is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Category not found")
 
     category_repository.delete_category(db, category)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -99,13 +99,12 @@ def merge_category(
             detail="Source and target must differ",
         )
 
-    source = get_or_404(
-        category_repository.get_category_by_uuid(db, uuid, str(user.uuid)), "Source category not found",
-    )
-    target = get_or_404(
-        category_repository.get_category_by_uuid(db, body.target_uuid, str(user.uuid)),
-        "Target category not found",
-    )
+    source = category_repository.get_category_by_uuid(db, uuid, str(user.uuid))
+    if source is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Source category not found")
+    target = category_repository.get_category_by_uuid(db, body.target_uuid, str(user.uuid))
+    if target is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Target category not found")
 
     merged = category_repository.merge_categories(db, source, target)
     return CategoryResponse.model_validate(merged)

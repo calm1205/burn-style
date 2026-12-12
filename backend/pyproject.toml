@@ -20,6 +20,7 @@ dependencies = [
 dev = [
     "alembic>=1.17.2",
     "httpx>=0.28.1",
+    "import-linter>=2.17",
     "pytest>=9.0.2",
     "ruff>=0.14.8",
     "ty>=1.4.0",
@@ -82,3 +83,31 @@ select = [
 [tool.ruff.lint.per-file-ignores]
 "scripts/**" = ["T201"]
 "tests/**" = ["S101", "PLR2004"]
+
+[tool.importlinter]
+root_packages = ["src"]
+
+[[tool.importlinter.contracts]]
+name = "Domain does not import other layers"
+type = "forbidden"
+source_modules = ["src.domain"]
+forbidden_modules = [
+    "src.infrastructure",
+    "src.service",
+    "src.presentation",
+]
+
+[[tool.importlinter.contracts]]
+name = "Infrastructure imports only domain"
+type = "forbidden"
+source_modules = ["src.infrastructure"]
+forbidden_modules = [
+    "src.service",
+    "src.presentation",
+]
+
+[[tool.importlinter.contracts]]
+name = "Service does not import presentation API"
+type = "forbidden"
+source_modules = ["src.service"]
+forbidden_modules = ["src.presentation.api"]

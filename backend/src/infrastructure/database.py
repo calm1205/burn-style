@@ -39,6 +39,20 @@ def _on_pool_invalidate(
     )
 
 
+def use_psycopg2_driver(url: str) -> str:
+    """postgresql:// を psycopg2 ドライバ付きにする。
+
+    SQLAlchemy 2.1 はスキーム省略時に psycopg v3 を読む。依存は psycopg2-binary。
+    """
+    if url.startswith("postgresql+psycopg2://"):
+        return url
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url.removeprefix("postgresql://")
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url.removeprefix("postgres://")
+    return url
+
+
 def get_database_url() -> str:
     """環境変数からDATABASE_URLを取得しホスト名を解決。"""
     # Use POSTGRES_URL in Vercel production environment
@@ -50,7 +64,7 @@ def get_database_url() -> str:
                 "POSTGRES_URL environment variable is not set. "
                 "Please set it in Vercel environment variables.",
             )
-        return postgres_url
+        return use_psycopg2_driver(postgres_url)
 
     # Use DATABASE_URL in local environment
     database_url = os.getenv("DATABASE_URL")
@@ -69,7 +83,7 @@ def get_database_url() -> str:
     if not is_docker and "://" in database_url and ("@db/" in database_url or "@db:" in database_url):
         database_url = database_url.replace("@db/", "@localhost/").replace("@db:", "@localhost:")
 
-    return database_url
+    return use_psycopg2_driver(database_url)
 
 
 @lru_cache(maxsize=1)

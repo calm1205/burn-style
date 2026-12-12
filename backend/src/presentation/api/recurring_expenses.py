@@ -11,7 +11,7 @@ from src.infrastructure import recurring_expense_repository
 from src.infrastructure.category_repository import get_category_by_uuid
 from src.infrastructure.database import get_db
 from src.infrastructure.recurring_expense_repository import RecurringExpensePatch
-from src.presentation.deps import get_current_user, get_or_404
+from src.presentation.deps import get_current_user
 from src.presentation.schema.recurring_expense import (
     CronRecordResponse,
     RecordRecurringOccurrencesRequest,
@@ -103,10 +103,9 @@ def get_recurring_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> RecurringExpenseResponse:
-    recurring = get_or_404(
-        recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid)),
-        "Recurring expense not found",
-    )
+    recurring = recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid))
+    if recurring is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recurring expense not found")
     return RecurringExpenseResponse.model_validate(recurring)
 
 
@@ -117,10 +116,9 @@ def update_recurring_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> RecurringExpenseResponse:
-    recurring = get_or_404(
-        recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid)),
-        "Recurring expense not found",
-    )
+    recurring = recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid))
+    if recurring is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recurring expense not found")
 
     recurring_expense_patch = cast(RecurringExpensePatch, body.model_dump(exclude_unset=True))
 
@@ -147,10 +145,9 @@ def delete_recurring_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> Response:
-    recurring = get_or_404(
-        recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid)),
-        "Recurring expense not found",
-    )
+    recurring = recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid))
+    if recurring is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recurring expense not found")
     recurring_expense_repository.soft_delete_recurring_expense(db, recurring)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -162,10 +159,9 @@ def record_recurring(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> dict[str, int]:
-    recurring = get_or_404(
-        recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid)),
-        "Recurring expense not found",
-    )
+    recurring = recurring_expense_repository.get_recurring_expense_by_uuid(db, uuid, str(user.uuid))
+    if recurring is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recurring expense not found")
 
     created = recurring_expense_service.record_occurrences(
         db, recurring, count=body.count, expensed_at_override=body.expensed_at,
