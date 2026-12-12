@@ -5,6 +5,8 @@
     "suspicious": "warn"
   },
   "rules": {
-    "func-style": ["error", "expression"]
+    "func-style": ["error", "expression"],
+    "import/no-default-export": "error",
+    "typescript/consistent-type-definitions": ["error", "interface"]
   }
 }
