@@ -3,5 +3,8 @@
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
+  },
+  "rules": {
+    "func-style": ["error", "expression"]
   }
 }
