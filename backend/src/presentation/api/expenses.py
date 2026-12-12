@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from typing import Annotated, cast
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from src.domain.user import User
 from src.infrastructure import expense_repository
 from src.infrastructure.database import get_db
-from src.presentation.deps import get_current_user, get_or_404
+from src.presentation.deps import get_current_user
 from src.presentation.schema.expense import ExpenseCreate, ExpenseResponse, ExpenseUpdate
 from src.presentation.schema.vibe import vibe_from_schema
 from src.service import expense_service
@@ -34,9 +34,9 @@ def get_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> ExpenseResponse:
-    expense = get_or_404(
-        expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid)), "Expense not found",
-    )
+    expense = expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid))
+    if expense is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Expense not found")
     return ExpenseResponse.from_expense(expense)
 
 
@@ -62,9 +62,9 @@ def update_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> ExpenseResponse:
-    expense = get_or_404(
-        expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid)), "Expense not found",
-    )
+    expense = expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid))
+    if expense is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Expense not found")
 
     raw_patch = body.model_dump(exclude_unset=True)
     category_uuids: list[str] | None = None
@@ -92,9 +92,9 @@ def delete_expense(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> Response:
-    expense = get_or_404(
-        expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid)), "Expense not found",
-    )
+    expense = expense_repository.get_expense_by_uuid(db, uuid, str(user.uuid))
+    if expense is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Expense not found")
 
     expense_repository.soft_delete_expense(db, expense)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
