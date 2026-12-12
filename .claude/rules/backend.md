@@ -1,9 +1,9 @@
 # バックエンド規約
 
 ## Python バージョン
-- `backend/.python-version` と `backend/pyproject.toml` の `requires-python = ">=3.12"` で **3.12** に固定
-- Vercel の Python ランタイムが 3.13+ をサポートするまでアップグレード禁止 — 現状 Vercel は 3.12 までサポートで、不一致は本番で `ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'` を引き起こす (CI がバンドルする cp3XX wheel が Vercel ランタイム ABI でロード失敗する)
-- アップグレードが必要な場合は `.python-version` と `pyproject.toml` を同時に変更し、`cd backend && uv lock` で wheel を再生成する
+- リポジトリ直下と `backend/.python-version`、および `backend/pyproject.toml` の `requires-python = ">=3.14,<3.15"` で **3.14** に固定する。Vercel はこの `.python-version` を読む
+- Vercel が対応しているのは 3.12 / 3.13 / 3.14。実行時と wheel の Python が違うと `pydantic_core` の読み込みに失敗する
+- 版を変えるときは両方の `.python-version` と `pyproject.toml` を同時に変更し、`cd backend && uv lock` で wheel を再生成する
 
 ## コーディング規約
 - 各ファイル先頭に `from __future__ import annotations` を追加
