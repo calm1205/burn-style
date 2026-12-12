@@ -215,7 +215,7 @@ export interface ExpenseFormDraft {
 - API 公開面では `vibe` ネスト形式のみ（フラット3キーをレスポンスに出さない）
 - マッピング関数を repository / schema から直書きしない — `domain/vibe.py` 経由
 - コミット前に lint + test 実行
-- oxfmt / ruff / mypy 準拠
+- oxfmt / ruff / ty 準拠
 
 ### 事前確認
 

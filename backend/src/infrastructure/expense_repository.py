@@ -91,7 +91,7 @@ def update_expense_categories(db: Session, expense: Expense, user_uuid: str, cat
 
 def soft_delete_expense(db: Session, expense: Expense) -> None:
     """支出を論理削除。"""
-    expense.deleted_at = dt.datetime.now(dt.UTC)  # type: ignore[assignment]
+    expense.deleted_at = dt.datetime.now(dt.UTC)
     db.commit()
 
 

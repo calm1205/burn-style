@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
@@ -17,9 +18,12 @@ if TYPE_CHECKING:
     from src.domain.recurring_expense import RecurringExpense
 
 
-def jst_today() -> date:
+def _default_jst_today() -> date:
     """JSTの今日の日付を返す (date.today()はOS-tz依存のため不可)。"""
     return datetime.now(JST).date()
+
+
+jst_today: Callable[[], date] = _default_jst_today
 
 
 def offset_from_start(unit: IntervalUnit, count: int, n: int) -> relativedelta | timedelta:
@@ -42,9 +46,9 @@ def missed_dates(
     n = recorded_count
     while True:
         d = occurrence_date(
-            recurring.start_date,  # type: ignore[arg-type]
-            recurring.interval_unit,  # type: ignore[arg-type]
-            recurring.interval_count,  # type: ignore[arg-type]
+            recurring.start_date,
+            recurring.interval_unit,
+            recurring.interval_count,
             n,
         )
         if d > today:
@@ -70,9 +74,9 @@ def record_occurrences(
             expensed_at = datetime.combine(expensed_at_override, datetime.min.time())
         else:
             occurrence = occurrence_date(
-                recurring.start_date,  # type: ignore[arg-type]
-                recurring.interval_unit,  # type: ignore[arg-type]
-                recurring.interval_count,  # type: ignore[arg-type]
+                recurring.start_date,
+                recurring.interval_unit,
+                recurring.interval_count,
                 linked_expense_count + i,
             )
             expensed_at = datetime.combine(occurrence, datetime.min.time())

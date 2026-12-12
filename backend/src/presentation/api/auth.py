@@ -105,7 +105,7 @@ def register_verify(
 
     create_credential(
         db,
-        user_uuid=user.uuid,  # type: ignore[arg-type]
+        user_uuid=user.uuid,
         credential_id=verification.credential_id,
         credential_public_key=verification.credential_public_key,
         sign_count=verification.sign_count,
@@ -126,12 +126,12 @@ def sign_in_options(
         _log_auth_failure("signin user not found", reason="user_not_found", name=body.name)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Authentication failed")
 
-    credentials = get_credentials_by_user_uuid(db, user.uuid)  # type: ignore[arg-type]
+    credentials = get_credentials_by_user_uuid(db, user.uuid)
 
     allow_credentials = [
         PublicKeyCredentialDescriptor(
-            id=cred.credential_id,  # type: ignore[arg-type]
-            transports=[AuthenticatorTransport(t) for t in json.loads(cred.transports)]  # type: ignore[arg-type]
+            id=cred.credential_id,
+            transports=[AuthenticatorTransport(t) for t in json.loads(cred.transports)]
             if cred.transports
             else None,
         )
@@ -179,8 +179,8 @@ def sign_in_verify(
             expected_challenge=challenge,
             expected_rp_id=get_webauthn_rp_id(),
             expected_origin=get_frontend_origin(),
-            credential_public_key=stored_credential.credential_public_key,  # type: ignore[arg-type]
-            credential_current_sign_count=stored_credential.sign_count,  # type: ignore[arg-type]
+            credential_public_key=stored_credential.credential_public_key,
+            credential_current_sign_count=stored_credential.sign_count,
         )
     except Exception as e:
         _log_auth_failure(
@@ -190,6 +190,6 @@ def sign_in_verify(
 
     update_sign_count(db, stored_credential, verification.new_sign_count)
 
-    access_token = create_access_token(user.uuid)  # type: ignore[arg-type]
+    access_token = create_access_token(user.uuid)
 
     return SignInVerifyResponse(access_token=access_token, token_type="bearer")  # noqa: S106

@@ -22,8 +22,8 @@ def take_challenge(db: Session, name: str) -> bytes | None:
     if row is None:
         return None
 
-    challenge: bytes = row.challenge  # type: ignore[assignment]
-    created_at: datetime = row.created_at  # type: ignore[assignment]
+    challenge: bytes = row.challenge
+    created_at: datetime = row.created_at
     if created_at.tzinfo is None:
         created_at = created_at.replace(tzinfo=UTC)
 

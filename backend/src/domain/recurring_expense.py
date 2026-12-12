@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import enum
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from sqlalchemy import (
     CheckConstraint,
-    Column,
     Date,
     DateTime,
     Enum,
@@ -13,7 +12,7 @@ from sqlalchemy import (
     Integer,
     String,
 )
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.domain.base import Base
 from src.domain.utils import generate_uuid_string
@@ -31,22 +30,24 @@ class RecurringExpense(Base):
         CheckConstraint("interval_count > 0", name="check_recurring_expense_interval_count_positive"),
     )
 
-    uuid = Column(String(32), primary_key=True, default=generate_uuid_string)
-    user_uuid = Column(String(32), ForeignKey("users.uuid", ondelete="CASCADE"), nullable=False)
-    name = Column(String, nullable=False)
-    amount = Column(Integer, nullable=False)
-    category_uuid = Column(String(32), ForeignKey("categories.uuid", ondelete="CASCADE"), nullable=False)
-    interval_unit: Column[IntervalUnit] = Column(
+    uuid: Mapped[str] = mapped_column(String(32), primary_key=True, default=generate_uuid_string)
+    user_uuid: Mapped[str] = mapped_column(String(32), ForeignKey("users.uuid", ondelete="CASCADE"), nullable=False)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)
+    category_uuid: Mapped[str] = mapped_column(
+        String(32), ForeignKey("categories.uuid", ondelete="CASCADE"), nullable=False,
+    )
+    interval_unit: Mapped[IntervalUnit] = mapped_column(
         Enum(IntervalUnit, name="interval_unit"), nullable=False,
     )
-    interval_count = Column(Integer, nullable=False)
-    start_date = Column(Date, nullable=False)
-    end_date = Column(Date, nullable=True)
-    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
-    updated_at = Column(
+    interval_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_date: Mapped[date] = mapped_column(Date, nullable=False)
+    end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False,
     )
-    deleted_at = Column(DateTime, nullable=True)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     user = relationship("User")
     category = relationship("Category")

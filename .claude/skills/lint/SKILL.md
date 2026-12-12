@@ -1,5 +1,5 @@
 ---
-description: backend(mypy+ruff) + frontend(oxlint+oxfmt)のlint実行・自動修正
+description: backend(ty+ruff) + frontend(oxlint+oxfmt)のlint実行・自動修正
 ---
 
 # 役割
@@ -16,7 +16,7 @@ lint実行と問題の自動修正
 
 ## 3. 自動修正
 - ruff / oxlint の自動修正可能なエラー → 修正を適用
-- mypy の型エラー → 該当ファイルを読み、修正を適用
+- ty の型エラー → 該当ファイルを読み、修正を適用
 - 修正後、再度 `make lint` で確認
 
 ## 4. 結果出力
