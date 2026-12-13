@@ -1,0 +1,54 @@
+import { DownloadIcon, UploadIcon } from "@/shared/ui"
+
+import { SettingsRow, type SettingsRowAction } from "./SettingsRow"
+import { SettingsSectionLabel } from "./SettingsSectionLabel"
+
+import * as styles from "./SettingsImportExportSection.css"
+
+interface SettingsImportExportSectionProps {
+  loading: boolean
+  fileInputRef: React.RefObject<HTMLInputElement | null>
+  onExport: () => void
+  onFileSelect: (e: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+export const SettingsImportExportSection = ({
+  loading,
+  fileInputRef,
+  onExport,
+  onFileSelect,
+}: SettingsImportExportSectionProps) => {
+  const rows: SettingsRowAction[] = [
+    {
+      label: "Import",
+      Icon: DownloadIcon,
+      onClick: () => fileInputRef.current?.click(),
+      accent: true,
+      disabled: loading,
+    },
+    {
+      label: "Export",
+      Icon: UploadIcon,
+      onClick: onExport,
+      accent: true,
+    },
+  ]
+
+  return (
+    <div>
+      <SettingsSectionLabel>Your expense</SettingsSectionLabel>
+      <div className={styles.card}>
+        {rows.map((row, i) => (
+          <SettingsRow key={row.label} row={row} divided={i > 0} />
+        ))}
+      </div>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json"
+        onChange={onFileSelect}
+        className={styles.file}
+      />
+    </div>
+  )
+}
