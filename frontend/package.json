@@ -21,6 +21,9 @@
     "react-dom": "^19.2.8",
     "react-router": "^8.5.4"
   },
+  "overrides": {
+    "css-what": "8.1.0"
+  },
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@types/node": "^26.4.0",
