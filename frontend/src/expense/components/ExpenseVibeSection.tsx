@@ -1,6 +1,8 @@
 import type { VibeNecessity, VibePlanning, VibeSocial } from "../../common/libs/types"
 import { VibePicker } from "./VibePicker"
 
+import * as styles from "./ExpenseVibeSection.css"
+
 interface ExpenseVibeSectionProps {
   social: VibeSocial | null
   planning: VibePlanning | null
@@ -12,10 +14,8 @@ interface ExpenseVibeSectionProps {
 
 export const ExpenseVibeSection = (props: ExpenseVibeSectionProps) => {
   return (
-    <div className="flex flex-col gap-2 px-5 pt-5">
-      <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500">
-        Vibe
-      </span>
+    <div className={styles.section}>
+      <span className={styles.label}>Vibe</span>
       <VibePicker
         social={props.social}
         planning={props.planning}

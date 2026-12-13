@@ -3,28 +3,23 @@ import { ExpenseDateTimeInput } from "../components/ExpenseDateTimeInput"
 import { ExpenseFormFields } from "../components/ExpenseFormFields"
 import { useExpenseCreateForm } from "../hooks/useExpenseCreateForm"
 
+import * as styles from "./ExpensesPage.css"
+
 export const ExpensesPage = () => {
   const expenseForm = useExpenseCreateForm()
 
   return (
-    <form
-      onSubmit={expenseForm.createExpense}
-      className="mx-auto flex h-full max-w-2xl flex-col overflow-hidden"
-    >
-      <div className="flex shrink-0 justify-end px-5 pt-2">
+    <form onSubmit={expenseForm.createExpense} className={styles.form}>
+      <div className={styles.dateRow}>
         <ExpenseDateTimeInput
           value={expenseForm.form.expensedAt}
           onChange={(v) => expenseForm.updateDraftField("expensedAt", v)}
         />
       </div>
 
-      {expenseForm.error && (
-        <p className="mx-5 shrink-0 pb-1 text-sm text-red-600 dark:text-red-400">
-          {expenseForm.error}
-        </p>
-      )}
+      {expenseForm.error && <p className={styles.error}>{expenseForm.error}</p>}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className={styles.scroll}>
         <ExpenseFormFields
           values={expenseForm.form}
           onChange={expenseForm.updateDraftField}
@@ -33,7 +28,7 @@ export const ExpensesPage = () => {
         />
       </div>
 
-      <div className="shrink-0 px-5 pt-2 pb-8">
+      <div className={styles.footer}>
         <PrimaryButton
           type="submit"
           disabled={expenseForm.loading || !expenseForm.form.name || !expenseForm.form.amount}

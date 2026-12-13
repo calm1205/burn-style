@@ -1,6 +1,8 @@
 import type { VibeNecessity, VibePlanning, VibeSocial } from "../../common/libs/types"
 import { VibeChip } from "./VibeChip"
 
+import * as styles from "./VibePicker.css"
+
 interface VibePickerProps {
   social: VibeSocial | null
   planning: VibePlanning | null
@@ -10,9 +12,7 @@ interface VibePickerProps {
   onNecessityChange: (v: VibeNecessity | null) => void
 }
 
-const separator = (
-  <div className="h-px w-full self-center bg-gray-200 opacity-60 dark:bg-gray-700" />
-)
+const separator = <div className={styles.separator} />
 
 export const VibePicker = ({
   social,
@@ -22,7 +22,7 @@ export const VibePicker = ({
   onPlanningChange,
   onNecessityChange,
 }: VibePickerProps) => (
-  <div className="grid grid-cols-[1fr_16px_1fr] gap-y-3">
+  <div className={styles.grid}>
     <VibeChip
       active={social === "SOLO"}
       label="Solo"

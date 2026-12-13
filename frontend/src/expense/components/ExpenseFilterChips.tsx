@@ -1,6 +1,8 @@
 import type { CategoryResponse } from "../../common/libs/types"
 import { type ExpenseFilter, parseDateKey } from "../libs/expenseFilter"
 
+import * as styles from "./ExpenseFilterChips.css"
+
 interface ExpenseFilterChipsProps {
   filter: ExpenseFilter
   categories: CategoryResponse[]
@@ -49,18 +51,13 @@ export const ExpenseFilterChips = ({
   if (labels.length === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 py-2">
+    <div className={styles.row}>
       {labels.map((l, i) => (
-        <button
-          key={i}
-          type="button"
-          onClick={onOpen}
-          className="rounded-xl bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary"
-        >
+        <button key={i} type="button" onClick={onOpen} className={styles.chip}>
           {l}
         </button>
       ))}
-      <button type="button" onClick={onClear} className="px-1.5 py-1 text-[11px] text-gray-400">
+      <button type="button" onClick={onClear} className={styles.clear}>
         clear all
       </button>
     </div>

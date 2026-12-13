@@ -1,6 +1,8 @@
 import { categoryGlyph } from "../../common/libs/category"
 import type { CategoryResponse } from "../../common/libs/types"
 
+import * as controls from "../../common/styles/controls.css"
+
 interface FilterSheetCategorySectionProps {
   categories: CategoryResponse[]
   selectedUuids: string[]
@@ -18,17 +20,15 @@ export const FilterSheetCategorySection = ({
 
   return (
     <section>
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[11px] font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          Categories
-        </h3>
+      <div className={controls.headingRow}>
+        <h3 className={controls.heading}>Categories</h3>
         {selectedUuids.length > 0 && (
-          <button type="button" onClick={onClear} className="text-[11px] text-gray-400">
+          <button type="button" onClick={onClear} className={controls.clear}>
             clear
           </button>
         )}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className={controls.wrap}>
         {categories.map((c) => {
           const on = selectedUuids.includes(c.uuid)
           return (
@@ -36,11 +36,7 @@ export const FilterSheetCategorySection = ({
               key={c.uuid}
               type="button"
               onClick={() => onToggle(c.uuid)}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                on
-                  ? "border-primary bg-primary text-white"
-                  : "border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
-              }`}
+              className={`${controls.pill} ${on ? controls.pillOn : controls.pillOff}`}
             >
               <span>{categoryGlyph(c)}</span>
               <span>{c.name}</span>

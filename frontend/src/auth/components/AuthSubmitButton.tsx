@@ -1,3 +1,5 @@
+import * as styles from "./AuthSubmitButton.css"
+
 interface AuthSubmitButtonProps {
   loading: boolean
   loadingLabel: string
@@ -6,11 +8,7 @@ interface AuthSubmitButtonProps {
 
 export const AuthSubmitButton = ({ loading, loadingLabel, label }: AuthSubmitButtonProps) => {
   return (
-    <button
-      type="submit"
-      disabled={loading}
-      className="rounded-xl bg-primary py-3 text-sm font-medium tracking-wide text-white transition-opacity hover:opacity-80 disabled:opacity-50"
-    >
+    <button type="submit" disabled={loading} className={styles.button}>
       {loading ? loadingLabel : label}
     </button>
   )

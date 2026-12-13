@@ -2,17 +2,17 @@ import { ExpenseCategoryChips } from "../../expense/components/ExpenseCategoryCh
 import type { useRecurringExpenseForm } from "../hooks/useRecurringExpenseForm"
 import { RecurringFrequencyPicker } from "./RecurringFrequencyPicker"
 
+import * as styles from "./RecurringExpenseFields.css"
+
 interface RecurringExpenseFieldsProps {
   form: ReturnType<typeof useRecurringExpenseForm>
 }
 
 export const RecurringExpenseFields = ({ form }: RecurringExpenseFieldsProps) => {
   return (
-    <div className="flex flex-col py-6">
-      <div className="px-5">
-        <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500">
-          Recurring title
-        </span>
+    <div className={styles.stack}>
+      <div className={styles.block}>
+        <span className={styles.label}>Recurring title</span>
         <input
           type="text"
           value={form.name}
@@ -20,16 +20,14 @@ export const RecurringExpenseFields = ({ form }: RecurringExpenseFieldsProps) =>
           required
           maxLength={100}
           placeholder="House cleaner"
-          className="mt-1 w-full bg-transparent text-2xl font-bold tracking-tight outline-none placeholder:text-gray-300 dark:text-gray-100 dark:placeholder:text-gray-600"
+          className={styles.titleInput}
         />
-        <div className="mt-2 h-px bg-gray-200 dark:bg-gray-700" />
+        <div className={styles.rule} />
       </div>
-      <div className="px-5 pt-5">
-        <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500">
-          Recurring amount
-        </span>
-        <div className="mt-1 flex items-baseline gap-1">
-          <span className="text-lg font-medium text-gray-500 dark:text-gray-400">¥</span>
+      <div className={styles.blockSpaced}>
+        <span className={styles.label}>Recurring amount</span>
+        <div className={styles.amountRow}>
+          <span className={styles.yen}>¥</span>
           <input
             type="text"
             inputMode="numeric"
@@ -40,24 +38,22 @@ export const RecurringExpenseFields = ({ form }: RecurringExpenseFieldsProps) =>
             }}
             required
             placeholder="0"
-            className="flex-1 bg-transparent text-2xl font-bold tracking-tighter tabular-nums outline-none placeholder:text-gray-300 dark:text-gray-100 dark:placeholder:text-gray-600"
+            className={styles.amountInput}
           />
         </div>
-        <div className="mt-2 h-px bg-gray-200 dark:bg-gray-700" />
+        <div className={styles.rule} />
       </div>
-      <div className="px-5 pt-5">
-        <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500">
-          Start date
-        </span>
+      <div className={styles.blockSpaced}>
+        <span className={styles.label}>Start date</span>
         <input
           type="date"
           value={form.startDate}
           onChange={(e) => form.setStartDate(e.target.value)}
           onClick={(e) => e.currentTarget.showPicker?.()}
           required
-          className="mt-1 w-full cursor-pointer bg-transparent text-base font-medium tabular-nums outline-none dark:text-gray-100"
+          className={styles.dateInput}
         />
-        <div className="mt-2 h-px bg-gray-200 dark:bg-gray-700" />
+        <div className={styles.rule} />
       </div>
       <ExpenseCategoryChips
         categories={form.categories}

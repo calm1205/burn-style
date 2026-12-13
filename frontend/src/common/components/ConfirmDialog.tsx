@@ -1,5 +1,7 @@
 import { useRef } from "react"
 
+import * as styles from "./ConfirmDialog.css"
+
 interface ConfirmDialogProps {
   message: string
   onConfirm: () => void
@@ -23,26 +25,18 @@ export const ConfirmDialog = ({
   dialogRef: React.RefObject<HTMLDialogElement | null>
 }) => {
   return (
-    <dialog
-      ref={dialogRef}
-      className="fixed top-1/2 left-1/2 w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-2xl p-6 shadow-lg backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
-    >
-      <p className="mb-6 text-sm">{message}</p>
-      <div className="flex justify-center gap-3">
+    <dialog ref={dialogRef} className={styles.dialog}>
+      <p className={styles.message}>{message}</p>
+      <div className={styles.actions}>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           disabled={loading}
-          className="rounded-full px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700"
+          className={styles.cancel}
         >
           Cancel
         </button>
-        <button
-          type="button"
-          onClick={onConfirm}
-          disabled={loading}
-          className="rounded-full bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:opacity-50 dark:bg-red-700 dark:hover:bg-red-600"
-        >
+        <button type="button" onClick={onConfirm} disabled={loading} className={styles.confirm}>
           {confirmText}
         </button>
       </div>

@@ -3,6 +3,8 @@ import { useNavigate } from "react-router"
 import { CounterClockwiseClockIcon, RowsIcon } from "../../common/icons"
 import { SettingsRow, type SettingsRowAction } from "./SettingsRow"
 
+import * as styles from "./SettingsNavSection.css"
+
 export const SettingsNavSection = () => {
   const navigate = useNavigate()
 
@@ -17,7 +19,7 @@ export const SettingsNavSection = () => {
   ]
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+    <div className={styles.card}>
       {rows.map((row, i) => (
         <SettingsRow key={row.label} row={row} divided={i > 0} />
       ))}

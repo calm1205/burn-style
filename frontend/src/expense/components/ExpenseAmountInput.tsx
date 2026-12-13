@@ -1,5 +1,7 @@
 import type { RefObject } from "react"
 
+import * as styles from "./ExpenseAmountInput.css"
+
 interface ExpenseAmountInputProps {
   value: string
   onChange: (v: string) => void
@@ -13,8 +15,8 @@ export const ExpenseAmountInput = ({ value, onChange, inputRef }: ExpenseAmountI
   }
 
   return (
-    <div className="flex items-baseline justify-center px-5 pt-6">
-      <span className="text-xl font-medium text-gray-500 dark:text-gray-400">¥</span>
+    <div className={styles.row}>
+      <span className={styles.yen}>¥</span>
       <input
         ref={inputRef}
         data-expense-amount
@@ -25,7 +27,7 @@ export const ExpenseAmountInput = ({ value, onChange, inputRef }: ExpenseAmountI
         required
         placeholder="0"
         size={1}
-        className="bg-transparent text-6xl font-bold tracking-tighter tabular-nums outline-none field-sizing-content placeholder:text-gray-300 dark:text-gray-100 dark:placeholder:text-gray-600"
+        className={styles.input}
       />
     </div>
   )

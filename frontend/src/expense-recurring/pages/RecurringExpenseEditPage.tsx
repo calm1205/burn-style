@@ -6,34 +6,29 @@ import { RecurringExpenseFields } from "../components/RecurringExpenseFields"
 import { RecurringExpenseFormFooter } from "../components/RecurringExpenseFormFooter"
 import { useRecurringExpenseForm } from "../hooks/useRecurringExpenseForm"
 
+import * as styles from "./RecurringExpenseEditPage.css"
+
 export const RecurringExpenseEditPage = () => {
   const navigate = useNavigate()
   const { uuid } = useParams<{ uuid: string }>()
   const recurringForm = useRecurringExpenseForm(uuid)
 
   return (
-    <form
-      onSubmit={recurringForm.saveRecurringExpense}
-      className="mx-auto flex h-full max-w-2xl flex-col overflow-hidden"
-    >
-      <div className="flex shrink-0 items-center px-5 pt-2">
+    <form onSubmit={recurringForm.saveRecurringExpense} className={styles.form}>
+      <div className={styles.bar}>
         <button
           type="button"
           onClick={() => navigate("/expense/recurring")}
           aria-label="Back"
-          className="-ml-1 p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+          className={styles.back}
         >
-          <ArrowLeftIcon className="size-4" />
+          <ArrowLeftIcon className={styles.icon} />
         </button>
       </div>
 
-      {recurringForm.error && (
-        <p className="mx-5 shrink-0 pb-1 text-sm text-red-600 dark:text-red-400">
-          {recurringForm.error}
-        </p>
-      )}
+      {recurringForm.error && <p className={styles.error}>{recurringForm.error}</p>}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className={styles.scroll}>
         <RecurringExpenseFields form={recurringForm} />
       </div>
 

@@ -7,6 +7,8 @@ import { ExpenseCategoryChips } from "./ExpenseCategoryChips"
 import { ExpenseNameInput } from "./ExpenseNameInput"
 import { ExpenseVibeSection } from "./ExpenseVibeSection"
 
+import * as styles from "./ExpenseFormFields.css"
+
 interface ExpenseFormFieldsProps {
   values: ExpenseFormDraft
   onChange: <K extends keyof ExpenseFormDraft>(key: K, value: ExpenseFormDraft[K]) => void
@@ -21,7 +23,7 @@ export const ExpenseFormFields = ({
   amountRef,
 }: ExpenseFormFieldsProps) => {
   return (
-    <div className="flex min-h-full flex-col justify-center py-8">
+    <div className={styles.root}>
       <ExpenseAmountInput
         value={values.amount}
         onChange={(v) => onChange("amount", v)}

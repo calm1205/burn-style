@@ -1,3 +1,5 @@
+import * as styles from "./ExpenseDateTimeInput.css"
+
 interface ExpenseDateTimeInputProps {
   value: string
   onChange: (v: string) => void
@@ -10,6 +12,6 @@ export const ExpenseDateTimeInput = ({ value, onChange }: ExpenseDateTimeInputPr
     onChange={(e) => onChange(e.target.value)}
     onClick={(e) => e.currentTarget.showPicker?.()}
     required
-    className="cursor-pointer bg-transparent text-[11px] font-medium text-gray-400 tabular-nums outline-none [&::-webkit-calendar-picker-indicator]:hidden dark:text-gray-500"
+    className={styles.input}
   />
 )

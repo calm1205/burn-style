@@ -12,6 +12,8 @@ import { SettingsThemePicker } from "../components/SettingsThemePicker"
 import { useSettingsBackup } from "../hooks/useSettingsBackup"
 import { useSettingsProfile } from "../hooks/useSettingsProfile"
 
+import * as styles from "./SettingsPage.css"
+
 interface OutletContext {
   user: UserResponse | null
   onLogout: () => void
@@ -28,7 +30,7 @@ export const SettingsPage = () => {
   const backup = useSettingsBackup({ userName: user?.name, setError, setSuccess, setLoading })
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 pb-6">
+    <div className={styles.page}>
       <SettingsStatusMessages error={error} success={success} />
 
       <SettingsProfileHeader name={user?.name} profile={profile} loading={loading} />

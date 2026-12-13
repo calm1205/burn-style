@@ -1,6 +1,8 @@
 import { CheckIcon, Pencil1Icon, ResetIcon } from "../../common/icons"
 import type { useSettingsProfile } from "../hooks/useSettingsProfile"
 
+import * as styles from "./SettingsProfileHeader.css"
+
 interface SettingsProfileHeaderProps {
   name: string | undefined
   profile: ReturnType<typeof useSettingsProfile>
@@ -11,42 +13,38 @@ export const SettingsProfileHeader = ({ name, profile, loading }: SettingsProfil
   const { editing, name: draftName, setName, startEdit, updateProfile, setEditing } = profile
 
   return (
-    <div className="flex items-center gap-3.5 px-2 pt-2">
-      <div className="min-w-0 flex-1">
+    <div className={styles.row}>
+      <div className={styles.body}>
         {editing ? (
-          <div className="flex items-center gap-2">
+          <div className={styles.editRow}>
             <input
               type="text"
               value={draftName}
               onChange={(e) => setName(e.target.value)}
               maxLength={50}
-              className="min-w-0 flex-1 border-b border-gray-300 px-1 py-0.5 text-lg font-bold tracking-tight outline-none focus:border-primary dark:border-gray-600 dark:bg-transparent dark:text-gray-100"
+              className={styles.nameInput}
             />
             <button
               type="button"
               onClick={updateProfile}
               disabled={loading}
-              className="text-primary hover:text-primary-hover disabled:opacity-50"
+              className={styles.save}
             >
-              <CheckIcon className="size-4" />
+              <CheckIcon className={styles.icon} />
             </button>
             <button
               type="button"
               onClick={() => setEditing(false)}
               disabled={loading}
-              className="text-gray-400 hover:text-gray-600 disabled:opacity-50 dark:text-gray-500 dark:hover:text-gray-300"
+              className={styles.cancel}
             >
-              <ResetIcon className="size-4" />
+              <ResetIcon className={styles.icon} />
             </button>
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={startEdit}
-            className="flex w-full items-center gap-2 text-left"
-          >
-            <span className="truncate text-xl font-bold tracking-tight">{name ?? "---"}</span>
-            <Pencil1Icon className="size-3.5 shrink-0 text-gray-400 dark:text-gray-500" />
+          <button type="button" onClick={startEdit} className={styles.display}>
+            <span className={styles.name}>{name ?? "---"}</span>
+            <Pencil1Icon className={styles.pencil} />
           </button>
         )}
       </div>

@@ -3,6 +3,8 @@ import { useState } from "react"
 import { applyTheme, getStoredTheme, type ThemeMode } from "../../common/libs/theme"
 import { SettingsSectionLabel } from "./SettingsSectionLabel"
 
+import * as styles from "./SettingsThemePicker.css"
+
 const MODES: ThemeMode[] = ["system", "light", "dark"]
 const LABELS: Record<ThemeMode, string> = {
   system: "System",
@@ -21,18 +23,14 @@ export const SettingsThemePicker = () => {
   return (
     <div>
       <SettingsSectionLabel>Theme</SettingsSectionLabel>
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-        <div className="flex gap-2">
+      <div className={styles.card}>
+        <div className={styles.row}>
           {MODES.map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => change(mode)}
-              className={`flex-1 rounded-xl py-2 text-sm transition-colors ${
-                theme === mode
-                  ? "bg-primary text-white"
-                  : "bg-gray-50 text-gray-500 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
-              }`}
+              className={theme === mode ? styles.mode.on : styles.mode.off}
             >
               {LABELS[mode]}
             </button>

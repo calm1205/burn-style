@@ -2,6 +2,8 @@ import { DownloadIcon, UploadIcon } from "../../common/icons"
 import { SettingsRow, type SettingsRowAction } from "./SettingsRow"
 import { SettingsSectionLabel } from "./SettingsSectionLabel"
 
+import * as styles from "./SettingsImportExportSection.css"
+
 interface SettingsImportExportSectionProps {
   loading: boolean
   fileInputRef: React.RefObject<HTMLInputElement | null>
@@ -34,7 +36,7 @@ export const SettingsImportExportSection = ({
   return (
     <div>
       <SettingsSectionLabel>Your expense</SettingsSectionLabel>
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+      <div className={styles.card}>
         {rows.map((row, i) => (
           <SettingsRow key={row.label} row={row} divided={i > 0} />
         ))}
@@ -44,7 +46,7 @@ export const SettingsImportExportSection = ({
         type="file"
         accept=".json"
         onChange={onFileSelect}
-        className="hidden"
+        className={styles.file}
       />
     </div>
   )

@@ -1,3 +1,5 @@
+import * as styles from "./SettingsStatusMessages.css"
+
 interface SettingsStatusMessagesProps {
   error: string
   success: string
@@ -6,8 +8,8 @@ interface SettingsStatusMessagesProps {
 export const SettingsStatusMessages = ({ error, success }: SettingsStatusMessagesProps) => {
   return (
     <>
-      {error && <p className="px-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {success && <p className="px-2 text-sm text-green-600 dark:text-green-400">{success}</p>}
+      {error && <p className={styles.error}>{error}</p>}
+      {success && <p className={styles.success}>{success}</p>}
     </>
   )
 }

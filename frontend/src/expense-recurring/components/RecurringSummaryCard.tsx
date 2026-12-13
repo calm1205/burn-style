@@ -1,12 +1,12 @@
+import * as styles from "./RecurringSummaryCard.css"
+
 interface RecurringSummaryCardProps {
   totalMonthly: number
 }
 
 export const RecurringSummaryCard = ({ totalMonthly }: RecurringSummaryCardProps) => (
-  <div className="p-6">
-    <div className="text-xs text-gray-500 dark:text-gray-400">Every month</div>
-    <div className="mt-1 text-3xl font-light tracking-tight">
-      ¥{totalMonthly.toLocaleString("en-US")}
-    </div>
+  <div className={styles.card}>
+    <div className={styles.caption}>Every month</div>
+    <div className={styles.total}>¥{totalMonthly.toLocaleString("en-US")}</div>
   </div>
 )

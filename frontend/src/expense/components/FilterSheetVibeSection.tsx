@@ -1,6 +1,8 @@
 import type { VibeNecessity, VibePlanning, VibeSocial } from "../../common/libs/types"
 import { VibePicker } from "./VibePicker"
 
+import * as controls from "../../common/styles/controls.css"
+
 interface FilterSheetVibeSectionProps {
   social: VibeSocial | null
   planning: VibePlanning | null
@@ -27,12 +29,10 @@ export const FilterSheetVibeSection = ({
 
   return (
     <section>
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[11px] font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          Vibe
-        </h3>
+      <div className={controls.headingRow}>
+        <h3 className={controls.heading}>Vibe</h3>
         {hasSelection && (
-          <button type="button" onClick={clear} className="text-[11px] text-gray-400">
+          <button type="button" onClick={clear} className={controls.clear}>
             clear
           </button>
         )}

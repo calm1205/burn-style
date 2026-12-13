@@ -1,5 +1,7 @@
 import { type Ref } from "react"
 
+import * as styles from "./ExpenseNameInput.css"
+
 interface ExpenseNameInputProps {
   value: string
   onChange: (v: string) => void
@@ -7,7 +9,7 @@ interface ExpenseNameInputProps {
 }
 
 export const ExpenseNameInput = ({ value, onChange, inputRef }: ExpenseNameInputProps) => (
-  <div className="px-5 pt-3">
+  <div className={styles.wrap}>
     <input
       ref={inputRef}
       type="text"
@@ -16,8 +18,8 @@ export const ExpenseNameInput = ({ value, onChange, inputRef }: ExpenseNameInput
       required
       maxLength={100}
       placeholder="title"
-      className="w-full bg-transparent text-base font-bold tracking-tight outline-none placeholder:text-gray-300 dark:text-gray-100 dark:placeholder:text-gray-600"
+      className={styles.input}
     />
-    <div className="mt-2 h-px bg-gray-200 dark:bg-gray-700" />
+    <div className={styles.rule} />
   </div>
 )

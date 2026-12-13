@@ -1,6 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "../../common/icons"
 import { formatMonthKey, parseMonthKey, shiftMonthKey } from "../libs/expenseFilter"
 
+import * as styles from "./ExpenseListMonthNav.css"
+
 interface ExpenseListMonthNavProps {
   month: string | null
   onChange: (month: string | null) => void
@@ -23,25 +25,18 @@ export const ExpenseListMonthNav = ({ month, onChange }: ExpenseListMonthNavProp
   }
 
   return (
-    <div className="flex shrink-0 items-center justify-between pt-2">
+    <div className={styles.row}>
       <button
         type="button"
         onClick={() => go(-1)}
         aria-label="Previous month"
-        className="flex size-7 items-center justify-center rounded-full text-gray-500 dark:text-gray-400"
+        className={styles.button}
       >
-        <ChevronLeftIcon className="size-4" />
+        <ChevronLeftIcon className={styles.icon} />
       </button>
-      <span className="text-xs font-bold tracking-widest text-gray-600 uppercase dark:text-gray-300">
-        {monthLabel(activeKey)}
-      </span>
-      <button
-        type="button"
-        onClick={() => go(1)}
-        aria-label="Next month"
-        className="flex size-7 items-center justify-center rounded-full text-gray-500 dark:text-gray-400"
-      >
-        <ChevronRightIcon className="size-4" />
+      <span className={styles.label}>{monthLabel(activeKey)}</span>
+      <button type="button" onClick={() => go(1)} aria-label="Next month" className={styles.button}>
+        <ChevronRightIcon className={styles.icon} />
       </button>
     </div>
   )

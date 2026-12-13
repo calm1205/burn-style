@@ -1,6 +1,8 @@
 import type { CategoryResponse } from "../../common/libs/types"
 import { CategoryRow } from "./CategoryRow"
 
+import * as styles from "./CategoryList.css"
+
 interface CategoryListProps {
   categories: CategoryResponse[]
   usage: Record<string, number>
@@ -11,7 +13,7 @@ interface CategoryListProps {
 
 export const CategoryList = ({ categories, usage, onEdit, onMerge, onMove }: CategoryListProps) => {
   return (
-    <ul className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-100 bg-white dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
+    <ul className={styles.list}>
       {categories.map((c, i) => (
         <CategoryRow
           key={c.uuid}

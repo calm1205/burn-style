@@ -1,5 +1,7 @@
 import { Cross2Icon } from "../../common/icons"
 
+import * as styles from "./AuthUsernameInput.css"
+
 interface AuthUsernameInputProps {
   value: string
   onChange: (v: string) => void
@@ -14,11 +16,11 @@ export const AuthUsernameInput = ({
   onClear,
 }: AuthUsernameInputProps) => {
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor="username" className="text-xs text-gray-500 dark:text-gray-400">
+    <div className={styles.field}>
+      <label htmlFor="username" className={styles.label}>
         Username
       </label>
-      <div className="relative">
+      <div className={styles.wrap}>
         <input
           id="username"
           type="text"
@@ -28,15 +30,11 @@ export const AuthUsernameInput = ({
           required
           maxLength={50}
           disabled={loading}
-          className={`w-full border-x-0 border-t-0 border-b border-gray-300 bg-transparent px-1 py-3 outline-none transition-colors focus:border-primary disabled:opacity-50 dark:border-gray-600 dark:text-gray-100 ${onClear ? "pr-8" : ""}`}
+          className={onClear ? `${styles.input} ${styles.inputWithClear}` : styles.input}
         />
         {onClear && value && !loading && (
-          <button
-            type="button"
-            onClick={onClear}
-            className="absolute top-1/2 right-1 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
-          >
-            <Cross2Icon className="size-3.5" />
+          <button type="button" onClick={onClear} className={styles.clear}>
+            <Cross2Icon className={styles.clearIcon} />
           </button>
         )}
       </div>

@@ -15,6 +15,8 @@ import { FilterSheetRecurringSection } from "./FilterSheetRecurringSection"
 import { FilterSheetSearchSection } from "./FilterSheetSearchSection"
 import { FilterSheetVibeSection } from "./FilterSheetVibeSection"
 
+import * as styles from "./ExpenseFilterSheet.css"
+
 interface ExpenseFilterSheetProps {
   open: boolean
   onClose: () => void
@@ -58,15 +60,11 @@ export const ExpenseFilterSheet = ({
   const reset = () => setDraft(createDefaultExpenseFilter())
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onClose}
-      className="m-0 h-full max-h-none w-full max-w-none bg-gray-50 text-gray-900 backdrop:bg-black/30 dark:bg-gray-900 dark:text-gray-100"
-    >
-      <div className="flex h-full flex-col">
+    <dialog ref={dialogRef} onClose={onClose} className={styles.dialog}>
+      <div className={styles.column}>
         <FilterSheetHeader onCancel={onClose} onReset={reset} />
 
-        <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-5 pb-24">
+        <div className={styles.body}>
           <FilterSheetSearchSection
             value={draft.searchQuery}
             onChange={(v) => setDraft({ ...draft, searchQuery: v })}
@@ -106,7 +104,7 @@ export const ExpenseFilterSheet = ({
           />
         </div>
 
-        <div className="shrink-0 px-5 pt-2 pb-8">
+        <div className={styles.footer}>
           <PrimaryButton onClick={apply}>Apply</PrimaryButton>
         </div>
       </div>

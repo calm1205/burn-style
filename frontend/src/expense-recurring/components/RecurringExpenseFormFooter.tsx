@@ -2,13 +2,15 @@ import { DeleteButton } from "../../common/components/DeleteButton"
 import { PrimaryButton } from "../../common/components/PrimaryButton"
 import type { useRecurringExpenseForm } from "../hooks/useRecurringExpenseForm"
 
+import * as styles from "./RecurringExpenseFormFooter.css"
+
 interface RecurringExpenseFormFooterProps {
   form: ReturnType<typeof useRecurringExpenseForm>
 }
 
 export const RecurringExpenseFormFooter = ({ form }: RecurringExpenseFormFooterProps) => {
   return (
-    <div className="shrink-0 px-5 pt-2 pb-3">
+    <div className={styles.footer}>
       <PrimaryButton
         type="submit"
         disabled={form.loading || !form.name || !form.amount || !form.categoryUuid}

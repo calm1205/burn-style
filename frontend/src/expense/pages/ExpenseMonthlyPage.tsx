@@ -14,6 +14,9 @@ import {
   shouldSeedDefaultMonthQuery,
 } from "../libs/expenseFilterQuery"
 
+import { error as errorStyle } from "../../common/styles/controls.css"
+import * as styles from "./ExpenseMonthlyPage.css"
+
 export const ExpenseMonthlyPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [expenses, setExpenses] = useState<ExpenseResponse[]>([])
@@ -60,8 +63,8 @@ export const ExpenseMonthlyPage = () => {
   )
 
   return (
-    <div className="mx-auto flex h-full max-w-2xl flex-col overflow-hidden px-5">
-      {error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
+    <div className={styles.page}>
+      {error && <p className={errorStyle}>{error}</p>}
       <ExpenseList
         expenses={expenses}
         categories={categories}

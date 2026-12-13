@@ -9,6 +9,8 @@ import type { UserResponse } from "../libs/types"
 import { LayoutLaptop } from "./LayoutLaptop"
 import { LayoutPhone } from "./LayoutPhone"
 
+import * as styles from "./AppLayout.css"
+
 const navItems = [
   { label: "Expense", to: "/", icon: RowsIcon },
   { label: "Add", to: "/expense/new", icon: PlusIcon, accent: true },
@@ -38,10 +40,10 @@ export const AppLayout = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+    <div className={styles.shell}>
       <LayoutLaptop navItems={navItems} userName={user?.name} onLogout={onLogout} />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <main className="flex-1 overflow-y-auto pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pt-6 md:pb-0">
+      <div className={styles.mainColumn}>
+        <main className={styles.main}>
           <Outlet context={{ user, onLogout, refreshUser: fetchUser }} />
         </main>
       </div>
@@ -54,7 +56,7 @@ export const AppLayout = () => {
         inputMode="numeric"
         tabIndex={-1}
         autoComplete="off"
-        className="fixed top-0 left-0 z-50 h-px w-px text-base opacity-[0.01]"
+        className={styles.focusShim}
       />
     </div>
   )

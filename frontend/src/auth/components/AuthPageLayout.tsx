@@ -1,6 +1,8 @@
 import type { ReactNode, SubmitEvent } from "react"
 import { Link } from "react-router"
 
+import * as styles from "./AuthPageLayout.css"
+
 interface AuthPageLayoutProps {
   title: string
   onSubmit: (e: SubmitEvent<HTMLFormElement>) => void
@@ -17,20 +19,17 @@ export const AuthPageLayout = ({
   children,
 }: AuthPageLayoutProps) => {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-gray-50 px-4 dark:bg-gray-900 dark:text-gray-100">
-      <form onSubmit={onSubmit} className="flex w-full max-w-sm flex-col gap-8">
-        <h1 className="text-center text-3xl font-light tracking-tight">{title}</h1>
+    <div className={styles.page}>
+      <form onSubmit={onSubmit} className={styles.form}>
+        <h1 className={styles.title}>{title}</h1>
 
-        <div className="flex flex-col gap-6">{children}</div>
+        <div className={styles.fields}>{children}</div>
 
-        {error && <p className="text-center text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
 
-        <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+        <p className={styles.footer}>
           {footer.text}
-          <Link
-            to={footer.linkTo}
-            className="text-primary underline underline-offset-4 hover:opacity-70"
-          >
+          <Link to={footer.linkTo} className={styles.link}>
             {footer.linkLabel}
           </Link>
         </p>

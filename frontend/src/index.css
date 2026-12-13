@@ -1,14 +1,35 @@
-@import "tailwindcss";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
 
-@custom-variant dark (&:where(.dark, .dark *));
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
 
-@theme {
-  /* Brand */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+:root {
   --color-primary: #2f74d0;
   --color-primary-hover: #1e5bb8;
   --color-primary-active: #0b3c91;
-
-  /* Neutral (blue-gray scale) */
   --color-gray-50: #f7fafc;
   --color-gray-100: #edf2f7;
   --color-gray-200: #e2e8f0;
@@ -19,8 +40,6 @@
   --color-gray-700: #4a5568;
   --color-gray-800: #2d3748;
   --color-gray-900: #1a1a1a;
-
-  /* Chart - Category (blue gradient: dark → light) */
   --color-chart-1: #1e40af;
   --color-chart-2: #1d4ed8;
   --color-chart-3: #2563eb;
@@ -29,18 +48,14 @@
   --color-chart-6: #93c5fd;
   --color-chart-7: #bfdbfe;
   --color-chart-8: #dbeafe;
-
-  /* Chart - Scale (blue gradient: light → dark) */
   --color-chart-scale-1: #dbeafe;
   --color-chart-scale-2: #bfdbfe;
   --color-chart-scale-3: #93c5fd;
   --color-chart-scale-4: #60a5fa;
   --color-chart-scale-5: #3b82f6;
   --color-chart-scale-6: #1e40af;
-}
 
-/* Chart semantic colors (dark mode switchable) */
-:root {
+  /* Chart semantic colors (dark mode switchable) */
   --chart-grid: #e2e8f0;
   --chart-label: #4a5568;
   --chart-bar: #3b82f6;
@@ -52,6 +67,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --chart-grid: #334155;
   --chart-label: #94a3b8;
   --chart-bar: #60a5fa;
@@ -62,12 +78,10 @@
   --chart-tooltip-text: #f1f5f9;
 }
 
-@layer base {
-  input,
-  select,
-  textarea {
-    font-size: 16px;
-  }
+input,
+select,
+textarea {
+  font-size: 16px;
 }
 
 input::placeholder {

@@ -7,6 +7,8 @@ import { ExpenseDateTimeInput } from "../components/ExpenseDateTimeInput"
 import { ExpenseFormFields } from "../components/ExpenseFormFields"
 import { useExpenseEditForm } from "../hooks/useExpenseEditForm"
 
+import * as styles from "./ExpenseDetailPage.css"
+
 export const ExpenseDetailPage = () => {
   const { uuid } = useParams<{ uuid: string }>()
   const expenseForm = useExpenseEditForm(uuid)
@@ -16,24 +18,17 @@ export const ExpenseDetailPage = () => {
   }
 
   return (
-    <form
-      onSubmit={expenseForm.updateExpense}
-      className="mx-auto flex h-full max-w-2xl flex-col overflow-hidden"
-    >
-      <div className="flex shrink-0 justify-end px-5 pt-2">
+    <form onSubmit={expenseForm.updateExpense} className={styles.form}>
+      <div className={styles.dateRow}>
         <ExpenseDateTimeInput
           value={expenseForm.form.expensedAt}
           onChange={(v) => expenseForm.updateDraftField("expensedAt", v)}
         />
       </div>
 
-      {expenseForm.error && (
-        <p className="mx-5 shrink-0 pb-1 text-sm text-red-600 dark:text-red-400">
-          {expenseForm.error}
-        </p>
-      )}
+      {expenseForm.error && <p className={styles.error}>{expenseForm.error}</p>}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className={styles.scroll}>
         <ExpenseFormFields
           values={expenseForm.form}
           onChange={expenseForm.updateDraftField}
@@ -41,7 +36,7 @@ export const ExpenseDetailPage = () => {
         />
       </div>
 
-      <div className="shrink-0 px-5 pt-2 pb-3">
+      <div className={styles.footer}>
         <PrimaryButton
           type="submit"
           disabled={expenseForm.loading || !expenseForm.form.name || !expenseForm.form.amount}

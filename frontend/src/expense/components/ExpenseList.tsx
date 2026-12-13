@@ -16,6 +16,8 @@ import { ExpenseListFilterButton } from "./ExpenseListFilterButton"
 import { ExpenseListMonthNav } from "./ExpenseListMonthNav"
 import { ExpenseListScopeChips } from "./ExpenseListScopeChips"
 
+import * as styles from "./ExpenseList.css"
+
 interface ExpenseListProps {
   expenses: ExpenseResponse[]
   categories?: CategoryResponse[]
@@ -46,11 +48,11 @@ export const ExpenseList = ({
 
   return (
     <>
-      <div className="flex shrink-0 items-center pt-2">
-        <span className="text-2xl font-bold tabular-nums">¥{total.toLocaleString()}</span>
+      <div className={styles.totalRow}>
+        <span className={styles.total}>¥{total.toLocaleString()}</span>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-2">
+      <div className={styles.toolbar}>
         <ExpenseListScopeChips
           scope={filter.scope}
           onChange={(scope) => onFilterChange(applyPeriodPreset(filter, scope))}

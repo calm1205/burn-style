@@ -1,5 +1,8 @@
 import { resolveActivePeriodPreset, SCOPE_OPTIONS, type FilterScope } from "../libs/expenseFilter"
 
+import * as controls from "../../common/styles/controls.css"
+import * as styles from "./FilterSheetDateSection.css"
+
 interface FilterSheetDateSectionProps {
   scope: FilterScope
   start: string | null
@@ -9,8 +12,7 @@ interface FilterSheetDateSectionProps {
   onEndChange: (v: string | null) => void
 }
 
-const inputClass =
-  "min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+const inputClass = controls.field
 
 export const FilterSheetDateSection = ({
   scope,
@@ -24,10 +26,8 @@ export const FilterSheetDateSection = ({
 
   return (
     <section>
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[11px] font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          Date range
-        </h3>
+      <div className={controls.headingRow}>
+        <h3 className={controls.heading}>Date range</h3>
         {(start || end) && (
           <button
             type="button"
@@ -35,13 +35,13 @@ export const FilterSheetDateSection = ({
               onStartChange(null)
               onEndChange(null)
             }}
-            className="text-[11px] text-gray-400"
+            className={controls.clear}
           >
             clear
           </button>
         )}
       </div>
-      <div className="mb-2 flex flex-wrap gap-2">
+      <div className={styles.presets}>
         {SCOPE_OPTIONS.map((s) => {
           const on = activePreset === s.scope
           return (
@@ -49,18 +49,14 @@ export const FilterSheetDateSection = ({
               key={s.scope}
               type="button"
               onClick={() => onPeriodPreset(s.scope)}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                on
-                  ? "border-primary bg-primary text-white"
-                  : "border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
-              }`}
+              className={`${controls.pill} ${on ? controls.pillOn : controls.pillOff}`}
             >
               {s.label}
             </button>
           )
         })}
       </div>
-      <div className="flex items-center gap-2">
+      <div className={styles.range}>
         <input
           type="date"
           value={start ?? ""}
@@ -68,7 +64,7 @@ export const FilterSheetDateSection = ({
           onChange={(e) => onStartChange(e.target.value || null)}
           className={inputClass}
         />
-        <span className="shrink-0 text-gray-400">—</span>
+        <span className={styles.dash}>—</span>
         <input
           type="date"
           value={end ?? ""}

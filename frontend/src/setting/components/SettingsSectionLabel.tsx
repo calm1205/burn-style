@@ -1,9 +1,11 @@
+import type { ReactNode } from "react"
+
+import * as styles from "./SettingsSectionLabel.css"
+
 interface SettingsSectionLabelProps {
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export const SettingsSectionLabel = ({ children }: SettingsSectionLabelProps) => (
-  <div className="px-2 pb-2 text-[10px] font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-    {children}
-  </div>
+  <div className={styles.label}>{children}</div>
 )

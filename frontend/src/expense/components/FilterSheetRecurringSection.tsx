@@ -1,5 +1,7 @@
 import type { RecurringMode } from "../libs/expenseFilter"
 
+import * as controls from "../../common/styles/controls.css"
+
 interface FilterSheetRecurringSectionProps {
   mode: RecurringMode
   onChange: (mode: RecurringMode) => void
@@ -16,17 +18,15 @@ export const FilterSheetRecurringSection = ({
   onChange,
 }: FilterSheetRecurringSectionProps) => (
   <section>
-    <div className="mb-2 flex items-center justify-between">
-      <h3 className="text-[11px] font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-        Recurring
-      </h3>
+    <div className={controls.headingRow}>
+      <h3 className={controls.heading}>Recurring</h3>
       {mode !== "all" && (
-        <button type="button" onClick={() => onChange("all")} className="text-[11px] text-gray-400">
+        <button type="button" onClick={() => onChange("all")} className={controls.clear}>
           clear
         </button>
       )}
     </div>
-    <div className="flex flex-wrap gap-2">
+    <div className={controls.wrap}>
       {OPTIONS.map((o) => {
         const on = mode === o.mode
         return (
@@ -34,11 +34,7 @@ export const FilterSheetRecurringSection = ({
             key={o.mode}
             type="button"
             onClick={() => onChange(o.mode)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
-              on
-                ? "border-primary bg-primary text-white"
-                : "border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
-            }`}
+            className={`${controls.pill} ${on ? controls.pillOn : controls.pillOff}`}
           >
             {o.label}
           </button>
