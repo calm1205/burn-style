@@ -15,11 +15,18 @@ export const RecurringExpenseEditPage = () => {
   const recurringForm = useRecurringExpenseForm(uuid)
 
   return (
-    <form onSubmit={recurringForm.saveRecurringExpense} className={styles.form}>
+    <form
+      onSubmit={(event) => {
+        void recurringForm.saveRecurringExpense(event)
+      }}
+      className={styles.form}
+    >
       <div className={styles.bar}>
         <button
           type="button"
-          onClick={() => navigate("/expense/recurring")}
+          onClick={() => {
+            void navigate("/expense/recurring")
+          }}
           aria-label="Back"
           className={styles.back}
         >
@@ -37,7 +44,9 @@ export const RecurringExpenseEditPage = () => {
 
       <ConfirmDialog
         message={`Stop "${recurringForm.name}"? Past records remain unchanged.`}
-        onConfirm={recurringForm.deleteRecurringExpense}
+        onConfirm={() => {
+          void recurringForm.deleteRecurringExpense()
+        }}
         confirmText="Stop"
         loading={recurringForm.loading}
         dialogRef={recurringForm.dialogRef}

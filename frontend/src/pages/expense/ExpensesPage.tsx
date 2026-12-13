@@ -10,7 +10,12 @@ export const ExpensesPage = () => {
   const expenseForm = useExpenseCreateForm()
 
   return (
-    <form onSubmit={expenseForm.createExpense} className={styles.form}>
+    <form
+      onSubmit={(event) => {
+        void expenseForm.createExpense(event)
+      }}
+      className={styles.form}
+    >
       <div className={styles.dateRow}>
         <ExpenseDateTimeInput
           value={expenseForm.form.expensedAt}

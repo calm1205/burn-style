@@ -10,11 +10,20 @@ export const SettingsNavSection = () => {
   const navigate = useNavigate()
 
   const rows: SettingsRowAction[] = [
-    { label: "Categories", Icon: RowsIcon, onClick: () => navigate("/category"), accent: true },
+    {
+      label: "Categories",
+      Icon: RowsIcon,
+      onClick: () => {
+        void navigate("/category")
+      },
+      accent: true,
+    },
     {
       label: "Recurring",
       Icon: CounterClockwiseClockIcon,
-      onClick: () => navigate("/expense/recurring"),
+      onClick: () => {
+        void navigate("/expense/recurring")
+      },
       accent: true,
     },
   ]

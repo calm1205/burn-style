@@ -24,7 +24,9 @@ export const CategoryEditPage = () => {
           name={categoryForm.trimmed}
           used={categoryForm.usage}
           loading={categoryForm.loading}
-          onDelete={categoryForm.deleteCategory}
+          onDelete={() => {
+            void categoryForm.deleteCategory()
+          }}
           onClose={() => categoryForm.setConfirmingDelete(false)}
         />
       )}

@@ -47,7 +47,7 @@ export const useRecurringExpenseForm = (uuid: string | undefined) => {
   }, [uuid])
 
   useEffect(() => {
-    fetchRecurringExpenseInitialState()
+    void fetchRecurringExpenseInitialState()
   }, [fetchRecurringExpenseInitialState])
 
   const saveRecurringExpense = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -73,7 +73,7 @@ export const useRecurringExpenseForm = (uuid: string | undefined) => {
       } else {
         await api.createRecurringExpense(payload satisfies RecurringExpenseCreate)
       }
-      navigate("/expense/recurring")
+      void navigate("/expense/recurring")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to save"))
     } finally {
@@ -88,7 +88,7 @@ export const useRecurringExpenseForm = (uuid: string | undefined) => {
     try {
       await api.deleteRecurringExpense(uuid)
       dialogRef.current?.close()
-      navigate("/expense/recurring")
+      void navigate("/expense/recurring")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to delete"))
     } finally {

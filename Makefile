@@ -8,7 +8,7 @@ lint: ## backend(ty & import-linter & ruff) + frontend(typecheck & oxlint & oxfm
 	cd $(BACKEND_DIR) && uv run lint-imports
 	cd $(BACKEND_DIR) && uv run ruff check --fix .
 	cd $(FRONTEND_DIR) && npm run typecheck
-	cd $(FRONTEND_DIR) && npx oxlint src/
+	cd $(FRONTEND_DIR) && npx oxlint --type-aware --deny-warnings src/
 	cd $(FRONTEND_DIR) && npx oxfmt --check src/
 
 test-backend: ## backendのテストを実行

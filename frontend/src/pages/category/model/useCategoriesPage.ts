@@ -26,7 +26,7 @@ export const useCategoriesPage = () => {
   }, [])
 
   useEffect(() => {
-    fetchCategoriesPage()
+    void fetchCategoriesPage()
   }, [fetchCategoriesPage])
 
   const usage = useMemo(() => {

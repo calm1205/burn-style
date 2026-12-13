@@ -21,7 +21,9 @@ export const CategoriesPage = () => {
           candidates={categoryPage.categories.filter((c) => c.uuid !== categoryPage.mergingFrom)}
           usage={categoryPage.usage}
           loading={categoryPage.loading}
-          onMerge={categoryPage.mergeCategory}
+          onMerge={(targetUuid) => {
+            void categoryPage.mergeCategory(targetUuid)
+          }}
           onClose={() => categoryPage.setMergingFrom(null)}
         />
       )}

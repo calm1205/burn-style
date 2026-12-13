@@ -22,13 +22,23 @@ export const CategoryListSection = ({ page }: CategoryListSectionProps) => {
         <CategoryList
           categories={page.categories}
           usage={page.usage}
-          onEdit={(uuid) => navigate(`/category/${uuid}`)}
+          onEdit={(uuid) => {
+            void navigate(`/category/${uuid}`)
+          }}
           onMerge={page.setMergingFrom}
-          onMove={page.moveCategory}
+          onMove={(uuid, direction) => {
+            void page.moveCategory(uuid, direction)
+          }}
         />
       )}
 
-      <button type="button" onClick={() => navigate("/category/new")} className={styles.add}>
+      <button
+        type="button"
+        onClick={() => {
+          void navigate("/category/new")
+        }}
+        className={styles.add}
+      >
         <PlusIcon className={styles.icon} />
         New category
       </button>

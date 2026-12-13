@@ -9,7 +9,9 @@ export const SignupPage = () => {
   return (
     <AuthPageLayout
       title="Sign Up"
-      onSubmit={signupForm.signUp}
+      onSubmit={(event) => {
+        void signupForm.signUp(event)
+      }}
       error={signupForm.error}
       footer={{ text: "Already have an account? ", linkTo: "/signin", linkLabel: "Sign In" }}
     >

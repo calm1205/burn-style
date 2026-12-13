@@ -22,7 +22,9 @@ export const RecurringList = ({ recurringExpenses }: RecurringListProps) => {
       <div className={styles.list}>
         <button
           type="button"
-          onClick={() => navigate("/expense/recurring/new")}
+          onClick={() => {
+            void navigate("/expense/recurring/new")
+          }}
           className={styles.row}
         >
           <span className={styles.plus}>
@@ -37,7 +39,9 @@ export const RecurringList = ({ recurringExpenses }: RecurringListProps) => {
             <button
               key={r.uuid}
               type="button"
-              onClick={() => navigate(`/expense/recurring/${r.uuid}`)}
+              onClick={() => {
+                void navigate(`/expense/recurring/${r.uuid}`)
+              }}
               className={styles.row}
             >
               <div className={styles.body}>

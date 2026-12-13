@@ -36,7 +36,7 @@ export const useCategoryEditForm = (uuid: string | undefined) => {
   }, [uuid])
 
   useEffect(() => {
-    fetchCategoryEditInitialState()
+    void fetchCategoryEditInitialState()
   }, [fetchCategoryEditInitialState])
 
   const trimmed = name.trim()
@@ -52,7 +52,7 @@ export const useCategoryEditForm = (uuid: string | undefined) => {
       } else if (uuid) {
         await api.updateCategory(uuid, { name: trimmed, symbol: glyph })
       }
-      navigate("/category")
+      void navigate("/category")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to save"))
     } finally {
@@ -66,7 +66,7 @@ export const useCategoryEditForm = (uuid: string | undefined) => {
     setLoading(true)
     try {
       await api.deleteCategory(uuid)
-      navigate("/category")
+      void navigate("/category")
     } catch (err) {
       setError(getErrorMessage(err, "Delete failed"))
       setLoading(false)
