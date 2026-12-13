@@ -1,17 +1,11 @@
 import { Navigate, createBrowserRouter } from "react-router"
 
-import { SignInPage } from "./auth/pages/SignInPage"
-import { SignupPage } from "./auth/pages/SignupPage"
-import { CategoriesPage } from "./category/pages/CategoriesPage"
-import { CategoryEditPage } from "./category/pages/CategoryEditPage"
-import { AppLayout } from "./common/components/AppLayout"
-import { ProtectedRoute } from "./common/components/ProtectedRoute"
-import { RecurringExpenseEditPage } from "./expense-recurring/pages/RecurringExpenseEditPage"
-import { RecurringExpenseListPage } from "./expense-recurring/pages/RecurringExpenseListPage"
-import { ExpenseDetailPage } from "./expense/pages/ExpenseDetailPage"
-import { ExpenseMonthlyPage } from "./expense/pages/ExpenseMonthlyPage"
-import { ExpensesPage } from "./expense/pages/ExpensesPage"
-import { SettingsPage } from "./setting/pages/SettingsPage"
+import { AppLayout, ProtectedRoute } from "@/app"
+import { SignInPage, SignupPage } from "@/pages/auth"
+import { CategoriesPage, CategoryEditPage } from "@/pages/category"
+import { ExpenseDetailPage, ExpenseMonthlyPage, ExpensesPage } from "@/pages/expense"
+import { RecurringExpenseEditPage, RecurringExpenseListPage } from "@/pages/expense-recurring"
+import { SettingsPage } from "@/pages/setting"
 
 export const router = createBrowserRouter([
   { path: "/signup", element: <SignupPage /> },
