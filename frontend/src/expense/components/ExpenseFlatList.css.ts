@@ -1,10 +1,12 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const empty = style({
   flexShrink: 0,
   padding: "1.5rem 0",
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "var(--color-gray-400)",
   selectors: { ".dark &": { color: "var(--color-gray-500)" } },
 })
@@ -43,7 +45,7 @@ export const row = style({
 
 export const glyph = style({
   textAlign: "center",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   lineHeight: 1,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
@@ -55,7 +57,7 @@ export const name = style({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
 })
 
@@ -63,13 +65,13 @@ export const meta = style({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-400)",
   selectors: { ".dark &": { color: "var(--color-gray-500)" } },
 })
 
 export const amount = style({
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
   fontVariantNumeric: "tabular-nums",
 })

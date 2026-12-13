@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   flexShrink: 0,
@@ -24,7 +26,7 @@ export const button = style({
 export const icon = style({ width: "1rem", height: "1rem" })
 
 export const label = style({
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   letterSpacing: "0.1em",
   textTransform: "uppercase",

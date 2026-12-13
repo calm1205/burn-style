@@ -1,5 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   width: "100%",
@@ -63,6 +65,6 @@ export const label = style({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
 })

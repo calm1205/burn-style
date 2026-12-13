@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../styles/theme.css"
+
 export const shell = style({
   display: "flex",
   height: "100vh",
@@ -40,6 +42,6 @@ export const focusShim = style({
   zIndex: 50,
   height: "1px",
   width: "1px",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   opacity: 0.01,
 })

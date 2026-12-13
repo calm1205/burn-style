@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const bar = style({
   display: "flex",
   flexShrink: 0,
@@ -14,18 +16,18 @@ export const cancel = style({
   border: "none",
   background: "transparent",
   padding: 0,
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
   color: "var(--color-primary)",
 })
 
-export const title = style({ fontSize: "0.875rem", fontWeight: 600 })
+export const title = style({ fontSize: fontSize.sm, fontWeight: 600 })
 
 export const reset = style({
   border: "none",
   background: "transparent",
   padding: 0,
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
   color: "var(--color-gray-500)",
 })

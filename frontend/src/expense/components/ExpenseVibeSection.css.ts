@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const section = style({
   display: "flex",
   flexDirection: "column",
@@ -8,7 +10,7 @@ export const section = style({
 })
 
 export const label = style({
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   letterSpacing: "0.1em",
   textTransform: "uppercase",

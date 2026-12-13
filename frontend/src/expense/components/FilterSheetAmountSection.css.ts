@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const range = style({ display: "flex", alignItems: "center", gap: "0.5rem" })
 
 export const box = style({
@@ -12,7 +14,7 @@ export const box = style({
   border: "1px solid var(--color-gray-200)",
   backgroundColor: "white",
   padding: "0.625rem 0.75rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   selectors: {
     ".dark &": {
       borderColor: "var(--color-gray-700)",

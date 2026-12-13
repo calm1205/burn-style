@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const card = style({
   overflow: "hidden",
   borderRadius: "1rem",
@@ -86,4 +88,4 @@ export const icon = style({ width: "1rem", height: "1rem" })
 
 export const labelWrap = style({ minWidth: 0, flex: 1 })
 
-export const label = style({ fontSize: "0.875rem", fontWeight: 600 })
+export const label = style({ fontSize: fontSize.sm, fontWeight: 600 })

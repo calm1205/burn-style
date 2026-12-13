@@ -1,9 +1,11 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const field = style({ display: "flex", flexDirection: "column", gap: "0.25rem" })
 
 export const label = style({
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
 })

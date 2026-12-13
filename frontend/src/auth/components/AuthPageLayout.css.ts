@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const page = style({
   display: "flex",
   minHeight: "100dvh",
@@ -22,7 +24,7 @@ export const form = style({
 
 export const title = style({
   textAlign: "center",
-  fontSize: "1.875rem",
+  fontSize: fontSize.displaySm,
   fontWeight: 300,
   letterSpacing: "-0.025em",
 })
@@ -31,14 +33,14 @@ export const fields = style({ display: "flex", flexDirection: "column", gap: "1.
 
 export const error = style({
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "#dc2626",
   selectors: { ".dark &": { color: "#f87171" } },
 })
 
 export const footer = style({
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
 })

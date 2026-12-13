@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const stack = style({ display: "flex", flexDirection: "column", padding: "1.5rem 0" })
 
 export const block = style({ padding: "0 1.25rem" })
@@ -7,7 +9,7 @@ export const block = style({ padding: "0 1.25rem" })
 export const blockSpaced = style({ padding: "1.25rem 1.25rem 0" })
 
 export const label = style({
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   letterSpacing: "0.1em",
   textTransform: "uppercase",
@@ -19,7 +21,7 @@ export const titleInput = style({
   marginTop: "0.25rem",
   width: "100%",
   background: "transparent",
-  fontSize: "1.5rem",
+  fontSize: fontSize.xl,
   fontWeight: 700,
   letterSpacing: "-0.025em",
   outline: "none",
@@ -45,7 +47,7 @@ export const amountRow = style({
 })
 
 export const yen = style({
-  fontSize: "1.125rem",
+  fontSize: fontSize.lg,
   fontWeight: 500,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
@@ -54,7 +56,7 @@ export const yen = style({
 export const amountInput = style({
   flex: 1,
   background: "transparent",
-  fontSize: "1.5rem",
+  fontSize: fontSize.xl,
   fontWeight: 700,
   letterSpacing: "-0.05em",
   fontVariantNumeric: "tabular-nums",
@@ -71,7 +73,7 @@ export const dateInput = style({
   width: "100%",
   cursor: "pointer",
   background: "transparent",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   fontWeight: 500,
   fontVariantNumeric: "tabular-nums",
   outline: "none",

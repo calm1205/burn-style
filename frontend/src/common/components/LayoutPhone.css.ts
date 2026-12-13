@@ -1,5 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../styles/theme.css"
+
 export const nav = style({
   position: "fixed",
   right: 0,
@@ -29,9 +31,10 @@ export const link = style({
   alignItems: "center",
   gap: "0.25rem",
   padding: "0.25rem",
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   fontWeight: 600,
   letterSpacing: "0.025em",
+  textDecoration: "none",
 })
 
 export const linkTone = styleVariants({

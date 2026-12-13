@@ -1,11 +1,13 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const wrap = style({ padding: "0.75rem 1.25rem 0" })
 
 export const input = style({
   width: "100%",
   background: "transparent",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   fontWeight: 700,
   letterSpacing: "-0.025em",
   outline: "none",

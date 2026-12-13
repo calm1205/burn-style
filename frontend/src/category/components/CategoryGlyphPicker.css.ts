@@ -1,6 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
 import { heading } from "../../common/styles/controls.css"
+import { fontSize } from "../../common/styles/theme.css"
 
 export const label = style([heading, { marginTop: "1.5rem", marginBottom: "0.5rem" }])
 
@@ -11,7 +12,7 @@ export const input = style({
   backgroundColor: "white",
   padding: "0.75rem 0.875rem",
   textAlign: "center",
-  fontSize: "1.125rem",
+  fontSize: fontSize.lg,
   outline: "none",
   selectors: {
     "&:focus": {
@@ -27,7 +28,7 @@ export const input = style({
 
 export const hint = style({
   margin: "0.75rem 0 0.625rem",
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-400)",
   selectors: { ".dark &": { color: "var(--color-gray-500)" } },
 })
@@ -45,7 +46,7 @@ const cellBase = style({
   justifyContent: "center",
   borderRadius: "0.5rem",
   border: "1px solid",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
 })
 
 export const cell = styleVariants({

@@ -1,5 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const card = style({
   overflow: "hidden",
   borderRadius: "1rem",
@@ -46,7 +48,7 @@ export const icon = style({ width: "1rem", height: "1rem" })
 
 export const addLabel = style({
   flex: 1,
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
   color: "var(--color-primary)",
 })
@@ -57,13 +59,13 @@ export const title = style({
   display: "flex",
   alignItems: "center",
   gap: "0.5rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
 })
 
 export const next = style({
   marginTop: "0.125rem",
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
 })
@@ -75,10 +77,10 @@ export const amountWrap = style({
   whiteSpace: "nowrap",
 })
 
-export const amount = style({ fontSize: "0.875rem", fontWeight: 500 })
+export const amount = style({ fontSize: fontSize.sm, fontWeight: 500 })
 
 export const period = style({
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-400)",
   selectors: { ".dark &": { color: "var(--color-gray-500)" } },
 })

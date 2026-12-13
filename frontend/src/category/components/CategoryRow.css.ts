@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   alignItems: "center",
@@ -46,7 +48,7 @@ export const glyph = style({
   justifyContent: "center",
   borderRadius: "0.75rem",
   backgroundColor: "var(--color-gray-100)",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   fontWeight: 700,
   selectors: { ".dark &": { backgroundColor: "var(--color-gray-700)" } },
 })
@@ -57,12 +59,12 @@ export const name = style({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
 })
 
 export const used = style({
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
 })
@@ -71,7 +73,7 @@ export const merge = style({
   border: "none",
   background: "transparent",
   padding: "0.25rem",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   color: "var(--color-gray-400)",
   selectors: {
     "&:disabled": { color: "var(--color-gray-200)" },

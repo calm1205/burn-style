@@ -1,10 +1,12 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const section = style({ padding: "1.25rem 1.25rem 0" })
 
 export const label = style({
   marginBottom: "0.5rem",
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   letterSpacing: "0.1em",
   textTransform: "uppercase",
@@ -21,7 +23,7 @@ const chipBase = style({
   borderRadius: "0.75rem",
   border: "1px solid",
   padding: "0.5rem 0.75rem",
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   fontWeight: 600,
 })
 

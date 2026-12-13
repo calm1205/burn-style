@@ -1,5 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const card = style({
   overflow: "hidden",
   borderRadius: "1rem",
@@ -21,7 +23,7 @@ const base = style({
   border: "none",
   borderRadius: "0.75rem",
   padding: "0.5rem 0",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   transitionProperty: "color, background-color, border-color",
   transitionDuration: "150ms",
   transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",

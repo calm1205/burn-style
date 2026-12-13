@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../styles/theme.css"
+
 export const button = style({
   marginTop: "0.5rem",
   display: "flex",
@@ -8,7 +10,7 @@ export const button = style({
   justifyContent: "center",
   gap: "0.375rem",
   padding: "0.5rem 0",
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   fontWeight: 600,
   color: "#ef4444",
   background: "transparent",

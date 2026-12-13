@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   alignItems: "baseline",
@@ -8,7 +10,7 @@ export const row = style({
 })
 
 export const yen = style({
-  fontSize: "1.25rem",
+  fontSize: fontSize.lg,
   fontWeight: 500,
   color: "var(--color-gray-500)",
   selectors: { ".dark &": { color: "var(--color-gray-400)" } },
@@ -21,7 +23,7 @@ export const input = style({
   flex: "0 1 auto",
   padding: "0 0.12em 0 0",
   background: "transparent",
-  fontSize: "3.75rem",
+  fontSize: fontSize.displayLg,
   fontWeight: 700,
   letterSpacing: "-0.05em",
   fontVariantNumeric: "tabular-nums",

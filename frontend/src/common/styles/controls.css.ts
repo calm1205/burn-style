@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "./theme.css"
+
 export const headingRow = style({
   marginBottom: "0.5rem",
   display: "flex",
@@ -8,7 +10,7 @@ export const headingRow = style({
 })
 
 export const heading = style({
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   letterSpacing: "0.1em",
   textTransform: "uppercase",
@@ -20,7 +22,7 @@ export const clear = style({
   border: "none",
   background: "transparent",
   padding: 0,
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-400)",
 })
 
@@ -33,7 +35,7 @@ export const pill = style({
   borderRadius: "9999px",
   border: "1px solid transparent",
   padding: "0.375rem 0.75rem",
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   fontWeight: 600,
   background: "transparent",
 })
@@ -64,7 +66,7 @@ export const field = style({
   border: "1px solid var(--color-gray-200)",
   backgroundColor: "white",
   padding: "0.625rem 0.75rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   outline: "none",
   selectors: {
     "&:focus": { boxShadow: "0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent)" },
@@ -78,7 +80,7 @@ export const field = style({
 
 export const error = style({
   marginTop: "1rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "#dc2626",
   selectors: { ".dark &": { color: "#f87171" } },
 })

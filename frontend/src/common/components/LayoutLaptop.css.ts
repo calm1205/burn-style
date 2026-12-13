@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../styles/theme.css"
+
 const line = {
   borderColor: "var(--color-gray-100)",
   selectors: { ".dark &": { borderColor: "var(--color-gray-700)" } },
@@ -27,7 +29,7 @@ export const aside = style({
 export const brand = style({
   padding: "1rem",
   fontWeight: 700,
-  fontSize: "1.125rem",
+  fontSize: fontSize.lg,
   borderBottom: "1px solid",
   ...line,
 })
@@ -46,7 +48,7 @@ export const link = style({
   gap: "0.5rem",
   borderRadius: "0.5rem",
   padding: "0.5rem 0.75rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 500,
   color: "var(--color-gray-600)",
   textDecoration: "none",
@@ -69,6 +71,4 @@ export const icon = style({ width: "1rem", height: "1rem", flexShrink: 0 })
 
 export const footer = style({
   padding: "0.5rem",
-  borderTop: "1px solid",
-  ...line,
 })

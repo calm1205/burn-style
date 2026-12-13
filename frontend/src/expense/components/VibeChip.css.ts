@@ -1,12 +1,14 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 const base = style({
   minHeight: "2.75rem",
   borderRadius: "0.75rem",
   border: "1px solid",
   padding: "0.75rem",
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
   transitionProperty: "color, background-color, border-color",
   transitionDuration: "150ms",

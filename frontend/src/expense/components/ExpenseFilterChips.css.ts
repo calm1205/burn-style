@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   flexWrap: "wrap",
@@ -13,7 +15,7 @@ export const chip = style({
   borderRadius: "0.75rem",
   backgroundColor: "color-mix(in srgb, var(--color-primary) 10%, transparent)",
   padding: "0.25rem 0.625rem",
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   fontWeight: 600,
   color: "var(--color-primary)",
 })
@@ -22,6 +24,6 @@ export const clear = style({
   border: "none",
   background: "transparent",
   padding: "0.25rem 0.375rem",
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   color: "var(--color-gray-400)",
 })

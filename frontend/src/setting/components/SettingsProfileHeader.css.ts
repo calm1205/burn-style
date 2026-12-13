@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   alignItems: "center",
@@ -17,7 +19,7 @@ export const nameInput = style({
   border: "none",
   borderBottom: "1px solid var(--color-gray-300)",
   padding: "0.125rem 0.25rem",
-  fontSize: "1.125rem",
+  fontSize: fontSize.lg,
   fontWeight: 700,
   letterSpacing: "-0.025em",
   outline: "none",
@@ -70,7 +72,7 @@ export const name = style({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: "1.25rem",
+  fontSize: fontSize.lg,
   fontWeight: 700,
   letterSpacing: "-0.025em",
 })

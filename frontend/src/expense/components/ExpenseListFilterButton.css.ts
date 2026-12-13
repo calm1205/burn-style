@@ -1,5 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 const base = style({
   position: "relative",
   display: "flex",
@@ -51,7 +53,7 @@ export const badge = style({
   justifyContent: "center",
   borderRadius: "9999px",
   backgroundColor: "var(--color-primary)",
-  fontSize: "10px",
+  fontSize: fontSize.xs,
   fontWeight: 700,
   color: "white",
   boxShadow: "0 0 0 2px var(--color-gray-50)",

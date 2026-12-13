@@ -1,11 +1,13 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const section = style({ flex: 1, overflowY: "auto", padding: "0 1rem 1.5rem" })
 
 export const empty = style({
   padding: "2rem 0",
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "var(--color-gray-400)",
   selectors: { ".dark &": { color: "var(--color-gray-500)" } },
 })
@@ -21,7 +23,7 @@ export const add = style({
   border: "1px dashed var(--color-gray-300)",
   backgroundColor: "white",
   padding: "0.875rem 0",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
   color: "var(--color-primary)",
   selectors: {

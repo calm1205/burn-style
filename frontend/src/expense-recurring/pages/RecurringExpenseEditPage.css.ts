@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const form = style({
   margin: "0 auto",
   display: "flex",
@@ -35,7 +37,7 @@ export const error = style({
   margin: "0 1.25rem",
   flexShrink: 0,
   paddingBottom: "0.25rem",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "#dc2626",
   selectors: { ".dark &": { color: "#f87171" } },
 })

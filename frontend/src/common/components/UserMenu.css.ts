@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../styles/theme.css"
+
 export const trigger = style({
   display: "flex",
   width: "100%",
@@ -8,7 +10,7 @@ export const trigger = style({
   borderRadius: "0.375rem",
   padding: "0.5rem 0.75rem",
   textAlign: "left",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "var(--color-gray-600)",
   background: "transparent",
   border: "none",
@@ -49,7 +51,7 @@ export const logout = style({
   borderRadius: "0.25rem",
   padding: "0.5rem 0.75rem",
   textAlign: "left",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   color: "#dc2626",
   background: "transparent",
   border: "none",

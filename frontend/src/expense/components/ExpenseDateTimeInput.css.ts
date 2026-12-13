@@ -1,9 +1,11 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const input = style({
   cursor: "pointer",
   background: "transparent",
-  fontSize: "11px",
+  fontSize: fontSize.xs,
   fontWeight: 500,
   color: "var(--color-gray-400)",
   fontVariantNumeric: "tabular-nums",

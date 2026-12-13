@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const row = style({
   display: "flex",
   flexShrink: 0,
@@ -10,7 +12,7 @@ export const row = style({
 export const chip = style({
   borderRadius: "9999px",
   padding: "0.25rem 0.75rem",
-  fontSize: "0.75rem",
+  fontSize: fontSize.xs,
   fontWeight: 600,
   background: "transparent",
 })

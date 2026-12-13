@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
 import { heading } from "../../common/styles/controls.css"
+import { fontSize } from "../../common/styles/theme.css"
 
 export const fields = style({ flex: 1, overflowY: "auto", padding: "1.25rem 1.25rem 2.5rem" })
 
@@ -19,7 +20,7 @@ export const preview = style({
   borderRadius: "1.5rem",
   border: "1px solid var(--color-gray-200)",
   backgroundColor: "white",
-  fontSize: "2.25rem",
+  fontSize: fontSize.displayMd,
   fontWeight: 700,
   selectors: {
     ".dark &": {
@@ -34,7 +35,7 @@ export const label = style([heading, { marginBottom: "0.5rem" }])
 export const previewName = style({
   marginBottom: "1.5rem",
   textAlign: "center",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
 })
 
@@ -44,7 +45,7 @@ export const nameInput = style({
   border: "1px solid var(--color-gray-200)",
   backgroundColor: "white",
   padding: "0.75rem 0.875rem",
-  fontSize: "1rem",
+  fontSize: fontSize.md,
   outline: "none",
   selectors: {
     "&:focus": {
@@ -65,7 +66,7 @@ export const deleteButton = style({
   border: "1px solid #fecaca",
   background: "transparent",
   padding: "0.75rem 0",
-  fontSize: "0.875rem",
+  fontSize: fontSize.sm,
   fontWeight: 600,
   color: "#dc2626",
   selectors: {

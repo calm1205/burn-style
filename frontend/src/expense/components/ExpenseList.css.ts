@@ -1,5 +1,7 @@
 import { style } from "@vanilla-extract/css"
 
+import { fontSize } from "../../common/styles/theme.css"
+
 export const totalRow = style({
   display: "flex",
   flexShrink: 0,
@@ -8,7 +10,7 @@ export const totalRow = style({
 })
 
 export const total = style({
-  fontSize: "1.5rem",
+  fontSize: fontSize.xl,
   fontWeight: 700,
   fontVariantNumeric: "tabular-nums",
 })
