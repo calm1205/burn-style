@@ -31,6 +31,9 @@ jobs:
       - name: ruff
         run: cd backend && uv run ruff check .
 
+      - name: import-linter
+        run: cd backend && uv run lint-imports
+
       - name: test
         run: cd backend && uv run pytest -v
 
@@ -50,11 +53,11 @@ jobs:
       - name: Install dependencies
         run: cd frontend && npm ci
 
-      - name: oxlint
-        run: cd frontend && npx oxlint src/
+      - name: typecheck
+        run: cd frontend && npm run typecheck
 
-      - name: oxfmt check
-        run: cd frontend && npx oxfmt --check src/
+      - name: lint
+        run: cd frontend && npm run lint
 
       - name: test
         run: cd frontend && npm test

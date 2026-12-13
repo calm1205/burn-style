@@ -44,7 +44,9 @@ export const SettingsPage = () => {
       <SettingsImportExportSection
         loading={loading}
         fileInputRef={backup.fileInputRef}
-        onExport={backup.exportBackup}
+        onExport={() => {
+          void backup.exportBackup()
+        }}
         onFileSelect={backup.selectImportFile}
       />
 

@@ -39,7 +39,13 @@ export const CategoryChips = ({
             </button>
           )
         })}
-        <button type="button" onClick={() => navigate("/category/new")} className={styles.add}>
+        <button
+          type="button"
+          onClick={() => {
+            void navigate("/category/new")
+          }}
+          className={styles.add}
+        >
           + Category
         </button>
       </div>

@@ -17,7 +17,7 @@ export const useSignupForm = () => {
 
     try {
       await api.register(username)
-      navigate("/signin")
+      void navigate("/signin")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to sign up"))
     } finally {

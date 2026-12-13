@@ -42,7 +42,7 @@ export const useExpenseEditForm = (uuid: string | undefined) => {
   }, [uuid])
 
   useEffect(() => {
-    fetchExpenseEditInitialState()
+    void fetchExpenseEditInitialState()
   }, [fetchExpenseEditInitialState])
 
   const updateDraftField = <K extends keyof ExpenseFormDraft>(
@@ -65,7 +65,7 @@ export const useExpenseEditForm = (uuid: string | undefined) => {
         category_uuid: form.categoryUuid,
         vibe: form.vibe,
       })
-      navigate(-1)
+      void navigate(-1)
     } catch (err) {
       setError(getErrorMessage(err, "Update failed"))
     } finally {
@@ -79,7 +79,7 @@ export const useExpenseEditForm = (uuid: string | undefined) => {
     try {
       await api.deleteExpense(uuid)
       dialogRef.current?.close()
-      navigate("/")
+      void navigate("/")
     } catch (err) {
       setError(getErrorMessage(err, "Delete failed"))
     } finally {

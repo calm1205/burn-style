@@ -31,13 +31,13 @@ export const AppLayout = () => {
   }, [])
 
   useEffect(() => {
-    fetchUser()
+    void fetchUser()
   }, [fetchUser])
 
   const onLogout = () => {
     localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN)
     localStorage.removeItem(STORAGE_KEYS.LAST_USERNAME)
-    navigate("/signin")
+    void navigate("/signin")
   }
 
   return (

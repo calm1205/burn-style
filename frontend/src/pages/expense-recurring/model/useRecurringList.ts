@@ -20,7 +20,7 @@ export const useRecurringList = () => {
   }, [])
 
   useEffect(() => {
-    fetchRecurringExpenses()
+    void fetchRecurringExpenses()
   }, [fetchRecurringExpenses])
 
   const totalMonthly = useMemo(

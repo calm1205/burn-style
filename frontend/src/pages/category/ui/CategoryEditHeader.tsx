@@ -13,13 +13,21 @@ export const CategoryEditHeader = ({ form }: CategoryEditHeaderProps) => {
 
   return (
     <div className={styles.bar}>
-      <button type="button" onClick={() => navigate("/category")} className={styles.textButton}>
+      <button
+        type="button"
+        onClick={() => {
+          void navigate("/category")
+        }}
+        className={styles.textButton}
+      >
         Cancel
       </button>
       <h1 className={styles.title}>{form.isNew ? "New category" : "Edit category"}</h1>
       <button
         type="button"
-        onClick={form.saveCategory}
+        onClick={() => {
+          void form.saveCategory()
+        }}
         disabled={!form.canSave || form.loading}
         className={styles.save}
       >

@@ -40,7 +40,7 @@ export const ExpenseMonthlyPage = () => {
   }, [])
 
   useEffect(() => {
-    fetchExpenses()
+    void fetchExpenses()
   }, [fetchExpenses])
 
   useEffect(() => {

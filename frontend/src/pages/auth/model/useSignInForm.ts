@@ -42,7 +42,7 @@ export const useSignInForm = () => {
       const signInResponse = await api.signIn(username)
       localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, signInResponse.access_token)
       localStorage.setItem(STORAGE_KEYS.LAST_USERNAME, username)
-      navigate("/expense/new")
+      void navigate("/expense/new")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to sign in"))
     } finally {

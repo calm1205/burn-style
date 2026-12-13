@@ -42,7 +42,9 @@ export const ExpenseFlatList = ({
           <li key={e.uuid} className={styles.item}>
             <button
               type="button"
-              onClick={() => navigate(`/expense/${e.uuid}`)}
+              onClick={() => {
+                void navigate(`/expense/${e.uuid}`)
+              }}
               className={styles.row}
             >
               <span className={styles.glyph}>{glyph ? categoryGlyph(glyph) : "·"}</span>

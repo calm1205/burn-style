@@ -40,7 +40,7 @@ export const useExpenseCreateForm = () => {
   }, [])
 
   useEffect(() => {
-    fetchCategories()
+    void fetchCategories()
     amountRef.current?.focus()
   }, [fetchCategories])
 
@@ -56,7 +56,7 @@ export const useExpenseCreateForm = () => {
         category_uuid: form.categoryUuid,
         vibe: form.vibe,
       })
-      navigate("/")
+      void navigate("/")
     } catch (err) {
       setError(getErrorMessage(err, "Failed to create"))
     } finally {

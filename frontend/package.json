@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "steiger src && oxlint --deny-warnings src/ && oxfmt --check src/",
+    "lint": "steiger src && oxlint --type-aware --deny-warnings src/ && oxfmt --check src/",
     "fix": "oxlint --fix src/ ; oxfmt src/",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
@@ -29,6 +29,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.80.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "steiger": "^0.10.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.2",

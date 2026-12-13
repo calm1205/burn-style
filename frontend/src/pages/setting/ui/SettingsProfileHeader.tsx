@@ -27,7 +27,9 @@ export const SettingsProfileHeader = ({ name, profile, loading }: SettingsProfil
             />
             <button
               type="button"
-              onClick={updateProfile}
+              onClick={() => {
+                void updateProfile()
+              }}
               disabled={loading}
               className={styles.save}
             >

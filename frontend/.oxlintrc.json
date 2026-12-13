@@ -7,6 +7,11 @@
   "rules": {
     "func-style": ["error", "expression"],
     "import/no-default-export": "error",
-    "typescript/consistent-type-definitions": ["error", "interface"]
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-misused-spread": "off",
+    "typescript/no-unnecessary-template-expression": "off",
+    "typescript/no-unsafe-type-assertion": "off"
   }
 }

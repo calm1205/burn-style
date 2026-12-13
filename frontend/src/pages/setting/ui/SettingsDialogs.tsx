@@ -14,13 +14,17 @@ export const SettingsDialogs = ({ profile, backup, loading }: SettingsDialogsPro
     <>
       <ConfirmDialog
         message="All your expense data will be permanently deleted. Are you sure?"
-        onConfirm={profile.deleteAccount}
+        onConfirm={() => {
+          void profile.deleteAccount()
+        }}
         loading={loading}
         dialogRef={profile.dialogRef}
       />
       <ConfirmDialog
         message="All existing categories and expenses will be deleted and replaced with the imported data. Continue?"
-        onConfirm={backup.importBackup}
+        onConfirm={() => {
+          void backup.importBackup()
+        }}
         confirmText="Import"
         loading={loading}
         dialogRef={backup.importDialogRef}

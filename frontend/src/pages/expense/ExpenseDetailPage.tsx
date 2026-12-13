@@ -19,7 +19,12 @@ export const ExpenseDetailPage = () => {
   }
 
   return (
-    <form onSubmit={expenseForm.updateExpense} className={styles.form}>
+    <form
+      onSubmit={(event) => {
+        void expenseForm.updateExpense(event)
+      }}
+      className={styles.form}
+    >
       <div className={styles.dateRow}>
         <ExpenseDateTimeInput
           value={expenseForm.form.expensedAt}
@@ -49,7 +54,9 @@ export const ExpenseDetailPage = () => {
 
       <ConfirmDialog
         message="Delete this expense?"
-        onConfirm={expenseForm.deleteExpense}
+        onConfirm={() => {
+          void expenseForm.deleteExpense()
+        }}
         loading={expenseForm.loading}
         dialogRef={expenseForm.dialogRef}
       />
